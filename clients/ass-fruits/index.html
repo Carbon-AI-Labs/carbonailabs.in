@@ -11,13 +11,18 @@
 <style>
 /* Studio Desk layout, ASS Fruits colours: night-navy ground (from the letterhead blue), apple red accent, leaf green for "good". */
 :root{
-  color-scheme:light;
-  --bg:#F3FAF6; --surface:#FFFFFF; --sunk:#EEF6F2; --ink:#10231C; --head:#14213D; --muted:#5B6B64; --line:rgba(16,140,96,.16);
-  --accent:#34D399; --accent-ink:#047857; --accent-soft:rgba(52,211,153,.16); --glow:52,211,153;
-  --red:#E8202E; --navy:#1E2A78; --leaf:#1E8E57; --silver:#8A9993;
-  --good:#15803D; --good-soft:rgba(48,209,88,.16); --warn:#B45309; --warn-soft:rgba(255,159,10,.18); --bad:#DC2626; --bad-soft:rgba(255,69,58,.12);
-  --edge:0 0 0 1px rgba(var(--glow),.22),0 1px 0 rgba(255,255,255,.9) inset,0 12px 32px -18px rgba(var(--glow),.55),0 2px 6px -2px rgba(16,60,45,.08);
-  --edge-hot:0 0 0 1px rgba(var(--glow),.45),0 1px 0 rgba(255,255,255,.9) inset,0 16px 40px -16px rgba(var(--glow),.7),0 2px 6px -2px rgba(16,60,45,.1);
+  color-scheme:dark;
+  --bg:#000000; --surface:#0B1411; --sunk:rgba(255,255,255,.05); --ink:#F5F5F7; --head:#FFFFFF; --muted:#A9B8B1; --line:rgba(52,211,153,.18);
+  --accent:#34D399; --accent-ink:#6EE7B7; --accent-soft:rgba(52,211,153,.16); --glow:52,211,153;
+  --red:#FF453A; --navy:#A7F3D0; --leaf:#30D158; --silver:#8A9993;
+  --good:#30D158; --good-soft:rgba(48,209,88,.16); --warn:#FF9F0A; --warn-soft:rgba(255,159,10,.18); --bad:#FF453A; --bad-soft:rgba(255,69,58,.16);
+  --frost-a:rgba(22,30,27,.62); --frost-b:rgba(8,12,11,.56); --frost-c:rgba(6,78,59,.50);
+  --frost-line:rgba(52,211,153,.18); --frost-hl:rgba(255,255,255,.20); --frost-drop:rgba(0,0,0,.80); --frost-field:rgba(14,22,19,.62);
+  --blur:blur(10px) saturate(180%); --sheen:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.07) 40%,transparent 54%);
+  --glass:var(--sheen),linear-gradient(170deg,var(--frost-a) 0%,var(--frost-b) 52%,var(--frost-c) 100%);
+  --lens:radial-gradient(120% 90% at 50% 0%,#A7F3D0 0%,#34D399 55%,#059669 100%);
+  --edge:inset 0 1px 0 var(--frost-hl),inset 0 -1px 0 rgba(0,0,0,.12),0 2px 6px -2px var(--frost-drop),0 22px 44px -24px var(--frost-drop);
+  --edge-hot:inset 0 1px 0 var(--frost-hl),0 16px 30px -16px rgba(52,211,153,.65);
   --f-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;
   --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
   --f-mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -25,9 +30,9 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-html{background:radial-gradient(60rem 34rem at 50% -12rem,rgba(var(--glow),.30),transparent 70%),radial-gradient(40rem 30rem at 100% 35%,rgba(var(--glow),.13),transparent 70%),radial-gradient(36rem 28rem at 0% 95%,rgba(var(--glow),.13),transparent 70%),var(--bg);background-attachment:fixed;min-height:100%}
+html{background:#000;min-height:100%}
 body{margin:0;background:transparent;color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='51.96' height='90'%3E%3Cpath d='M25.98 0 L51.96 15 L51.96 45 L25.98 60 L0 45 L0 15 Z M25.98 60 L25.98 90' fill='none' stroke='%23059669' stroke-width='0.8'/%3E%3C/svg%3E");-webkit-mask-image:radial-gradient(circle at 85% 10%,#000,transparent 60%);mask-image:radial-gradient(circle at 85% 10%,#000,transparent 60%)}
+/* page pattern now comes from the mint hex canvas */
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.03em;color:var(--head)}
 h2{font-size:2.4rem;font-weight:800;line-height:1.02;letter-spacing:-.045em}
@@ -303,6 +308,106 @@ footer.site svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
   #paper,#paper *{visibility:visible}
   #paper{position:absolute;left:0;top:0;width:100%;max-width:none;min-width:0;box-shadow:none;padding:0;-webkit-mask:none;mask:none}
 }
+/* ===== Studio Desk Mint Green look (Carbon UI, mint) ===== */
+body{font-size:15px;line-height:1.55;color:var(--ink)}
+.cg-hex{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+header.top{background:rgba(0,0,0,.62);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 1px 0 rgba(var(--glow),.28)}
+.brand h1{color:#fff}.brand h1 span{color:var(--accent)}
+.today{border-color:var(--frost-line)}
+.bars-acc i+i{background:#A7F3D0;box-shadow:none}
+.card,.sidenav,.flow .box,.seg,.paperwrap{background:var(--glass);border:1px solid var(--frost-line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge)}
+.flow .box.mid{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.card>header h3{font-size:1.08rem;color:#fff}
+.card>header .note{font-size:.84rem}
+/* number tiles: black-to-mint glass, white text; the first tile is the lit mint one with black text */
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kpi{color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:1.1rem;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);padding:18px 20px;
+ background:var(--sheen),linear-gradient(165deg,rgba(20,30,27,.70) 0%,rgba(8,12,11,.62) 45%,color-mix(in srgb,color-mix(in srgb,var(--accent) 60%,#022C22) 62%,transparent) 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 4px rgba(0,0,0,.25),0 20px 38px -22px color-mix(in srgb,var(--accent) 55%,#000)}
+.kpi::after{display:none}
+.kpi .eyebrow{font-size:.92rem;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.86);font-weight:600}
+.kpi .v{color:#fff;text-shadow:none;font-size:2.1rem;margin-top:4px}
+.kpi .s{color:rgba(255,255,255,.78);font-size:.88rem}
+.kpi.alert .v{color:#FF6B61}.kpi.ok .v{color:#4ADE80}
+.kpi.hot{background:var(--sheen),linear-gradient(160deg,#A7F3D0,#34D399 50%,#10B981);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 36px -18px rgba(52,211,153,.75)}
+.kpi.hot,.kpi.hot *{color:#000!important}
+@media (hover:hover){.kpi:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(52,211,153,.45),0 20px 38px -18px rgba(52,211,153,.6)}}
+/* picked chip, tab or button: the lit mint lens, black text */
+.seg button[aria-pressed="true"],.sidenav button[aria-current="true"],nav.tabs a[aria-current="page"]{background:var(--lens);color:#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px -10px rgba(52,211,153,.6)}
+nav.tabs a[aria-current="page"]{border-radius:10px 10px 0 0}
+.seg button{color:var(--ink)}
+.sidenav button{color:var(--ink)}
+.sidenav button:hover{background:rgba(255,255,255,.06)}
+.sidenav .cnt{background:var(--bad);color:#fff}
+nav.tabs a{color:var(--muted)}
+nav.tabs .step{background:rgba(255,255,255,.1);color:#fff}
+/* fields */
+form.add input,form.add select,.ctl input,.ctl select,.billctl input,.billctl select{background:var(--frost-field);border:1px solid var(--frost-line);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+select option{background:#0B1411;color:#F5F5F7}
+input::placeholder{color:#7F8F88}
+form.add label,.billctl label{font-size:.9rem;color:#E4ECE8}
+/* buttons */
+.btn{color:#000;background:var(--lens);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px -10px rgba(52,211,153,.6)}
+.btn:hover{filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px #6EE7B7,0 12px 26px -8px rgba(52,211,153,.85)}
+.btn.ghost{background:var(--glass);color:#fff;border:1px solid var(--frost-line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 var(--frost-hl)}
+.btn.ghost:hover{border-color:rgba(52,211,153,.6);box-shadow:inset 0 1px 0 var(--frost-hl),0 16px 30px -16px rgba(52,211,153,.65)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent)}
+/* lists, tables, small parts */
+table{font-size:.92rem}
+th{color:var(--muted);font-size:.74rem}
+tfoot td{color:#fff}
+.p-info{background:rgba(255,255,255,.08);color:#E6F7EF}
+.todo li{background:rgba(255,255,255,.04);font-size:.95rem}
+.hint{background:rgba(255,255,255,.05);color:var(--muted)}.hint b{color:#fff}
+.lotcol{background:rgba(255,255,255,.04)}
+.x{color:var(--muted);border-color:var(--frost-line)}
+.sync{border-color:var(--frost-line)}
+.toast{background:rgba(8,12,11,.95)}
+.hbar .track,.prog{background:rgba(255,255,255,.07)}
+.paperwrap{background:var(--glass)}
+footer.site{border-top-color:var(--line)}
+/* save and sync, folded away */
+details.savebar{display:block;padding:0;border:1px solid var(--frost-line);border-radius:14px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+details.savebar>summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:600;color:#fff;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+details.savebar>summary::-webkit-details-marker{display:none}
+details.savebar>summary::after{content:"+";font-size:1.3rem;color:var(--accent)}
+details.savebar[open]>summary::after{content:"−"}
+details.savebar .sbody{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 18px 16px;color:var(--muted);font-size:.9rem}
+details.savebar .sbtns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- phone: one clear column, big numbers, fewer things at once ---------- */
+@media (max-width:760px){
+  body{font-size:16px}
+  header.top{background:rgba(0,0,0,.88);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+  .intro p,.bars-acc{display:none}
+  .intro .eyebrow{font-size:.8rem}
+  h2{font-size:1.55rem}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:14px}
+  .kpi:first-child{grid-column:1/-1}
+  .kpi .v{font-size:1.4rem}
+  .kpi:first-child .v{font-size:2.3rem}
+  .kpi .eyebrow{font-size:.88rem}
+  .kpi .s{font-size:.82rem}
+  /* section menu becomes one row of chips that stays in reach */
+  .split{gap:12px}
+  .sidenav{position:sticky;top:var(--hdh,56px);z-index:4;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;grid-template-columns:none;margin:0 -16px;padding:8px 16px;border:0;border-radius:0;box-shadow:none;background:rgba(0,0,0,.86);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+  .sidenav::-webkit-scrollbar{display:none}
+  .sidenav button{flex:none;white-space:nowrap;border-radius:999px;padding:10px 16px;min-height:44px;line-height:1.2;font-size:.95rem;font-weight:600;background:var(--glass);border:1px solid var(--frost-line);box-shadow:inset 0 1px 0 var(--frost-hl)}
+  .sidenav button[aria-current="true"]{background:var(--lens);color:#000;border-color:transparent}
+  .panes{scroll-margin-top:calc(var(--hdh,56px) + 70px)}
+  .card{padding:16px 14px}
+  .card>header .note{display:none}
+  table{font-size:.95rem}
+  th{font-size:.72rem}
+  .x{padding:8px 12px;font-size:.9rem}
+  .todo li{padding:12px}
+  .todo .when{font-size:.8rem}
+  nav.tabs{background:var(--sheen),linear-gradient(165deg,rgba(20,30,27,.86),rgba(8,12,11,.82) 45%,rgba(6,78,59,.78));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 38px -18px rgba(0,0,0,.95)}
+  nav.tabs a{color:rgba(255,255,255,.82);font-size:.92rem}
+  nav.tabs a[aria-current="page"]{color:#000;background:var(--lens);border-radius:999px}
+  details.savebar .sbody{flex-direction:column;align-items:stretch}
+}
 </style>
 </head>
 <body>
@@ -380,7 +485,7 @@ footer.site svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
         </div>
         <div class="card">
           <header><h3>Saved bills</h3><span class="note">Each saved bill takes the next bill number</span></header>
-          <div class="tbl"><table><thead><tr><th>Bill no</th><th>Date</th><th>Type</th><th>To</th><th class="n">Amount</th><th></th></tr></thead><tbody id="tBills"></tbody></table></div>
+          <div class="tbl"><table><thead><tr><th>Bill no</th><th class="hide-sm">Date</th><th class="hide-sm">Type</th><th>To</th><th class="n">Amount</th><th></th></tr></thead><tbody id="tBills"></tbody></table></div>
         </div>
       </div>
 
@@ -399,7 +504,7 @@ footer.site svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
         </div>
         <div class="card">
           <header><h3>All lots</h3><span class="note">A lot can be removed only before its first sale</span></header>
-          <div class="tbl"><table><thead><tr><th>Arrived</th><th>Vendor · fruit</th><th>Deal</th><th class="n">Boxes</th><th class="n hide-sm">Buy rate</th><th class="n">Left</th><th></th></tr></thead><tbody id="tLots"></tbody></table></div>
+          <div class="tbl"><table><thead><tr><th class="hide-sm">Arrived</th><th>Vendor · fruit</th><th class="hide-sm">Deal</th><th class="n">Boxes</th><th class="n hide-sm">Buy rate</th><th class="n">Left</th><th></th></tr></thead><tbody id="tLots"></tbody></table></div>
         </div>
       </div>
 
@@ -441,7 +546,7 @@ footer.site svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
       <div class="pane stack" data-sec="cust" data-label="Customer ledger" hidden>
         <div class="card">
           <header><h3>Customer balances</h3><span class="note">Opening + credit sales − money received</span></header>
-          <div class="tbl"><table><thead><tr><th>Customer</th><th class="hide-sm">Phone</th><th class="n">Credit sales</th><th class="n">Received</th><th class="n">Balance</th></tr></thead><tbody id="tCust"></tbody></table></div>
+          <div class="tbl"><table><thead><tr><th>Customer</th><th class="hide-sm">Phone</th><th class="n hide-sm">Credit sales</th><th class="n">Received</th><th class="n">Balance</th></tr></thead><tbody id="tCust"></tbody></table></div>
         </div>
         <div class="card">
           <header><h3>Statement</h3><div class="ctl" style="width:220px"><select id="stmtCust" aria-label="Customer"></select></div></header>
@@ -459,7 +564,7 @@ footer.site svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
       </div>
     </div>
   </div>
-  <div class="savebar"><span id="saveTxt">Every entry is kept on this device and, when Microsoft 365 is connected, saved to the ASS Fruits folder on SharePoint so every phone sees the same book.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" id="btnSignOut" hidden>Sign out</button><button class="btn ghost" type="button" id="btnSync">Sync now</button><button class="btn ghost" type="button" id="btnClear">Clear sample data</button><button class="btn ghost" type="button" id="btnReset">Reset sample data</button></span></div>
+  <details class="savebar"><summary>Saving, sync &amp; sample data</summary><div class="sbody"><span id="saveTxt">Every entry is kept on this device and, when Microsoft 365 is connected, saved to the ASS Fruits folder on SharePoint so every phone sees the same book.</span><span class="sbtns"><button type="button" class="btn ghost" id="btnSignOut" hidden>Sign out</button><button class="btn ghost" type="button" id="btnSync">Sync now</button><button class="btn ghost" type="button" id="btnClear">Clear sample data</button><button class="btn ghost" type="button" id="btnReset">Reset sample data</button></span></div></details>
 </section>
 
 <!-- PAGE 2 -->
@@ -487,8 +592,8 @@ footer.site svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
         <div class="card"><header><h3>Needs your attention</h3><span class="note">Red first, then amber</span></header><ul class="todo" id="attn"></ul></div>
       </div>
       <div class="pane stack" data-sec="onhand" data-label="Stock on hand" hidden>
-        <div class="card"><header><h3>Stock on hand</h3><span class="note">Every lot with boxes left, oldest first</span></header><div class="tbl"><table><thead><tr><th>Lot</th><th class="hide-sm">Arrived</th><th class="n">Received</th><th class="n">Sold</th><th class="n">Left</th><th>Sold %</th><th class="n hide-sm">Avg rate</th></tr></thead><tbody id="tOnhand"></tbody></table></div></div>
-        <div class="card"><header><h3>Lots cleared</h3><span class="note">Fully sold lots and how long they took</span></header><div class="tbl"><table><thead><tr><th>Lot</th><th class="n">Boxes</th><th class="n">Days to clear</th><th class="n">Avg rate</th><th class="n">Sales</th></tr></thead><tbody id="tCleared"></tbody></table></div></div>
+        <div class="card"><header><h3>Stock on hand</h3><span class="note">Every lot with boxes left, oldest first</span></header><div class="tbl"><table><thead><tr><th>Lot</th><th class="hide-sm">Arrived</th><th class="n hide-sm">Received</th><th class="n hide-sm">Sold</th><th class="n">Left</th><th>Sold %</th><th class="n hide-sm">Avg rate</th></tr></thead><tbody id="tOnhand"></tbody></table></div></div>
+        <div class="card"><header><h3>Lots cleared</h3><span class="note">Fully sold lots and how long they took</span></header><div class="tbl"><table><thead><tr><th>Lot</th><th class="n hide-sm">Boxes</th><th class="n">Days to clear</th><th class="n hide-sm">Avg rate</th><th class="n">Sales</th></tr></thead><tbody id="tCleared"></tbody></table></div></div>
       </div>
       <div class="pane stack" data-sec="margin" data-label="Buy vs sell rate" hidden>
         <div class="card">
@@ -509,13 +614,13 @@ footer.site svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
         </div>
         <div class="card">
           <header><h3>Day by day</h3><span class="note">The same numbers as a table</span></header>
-          <div class="tbl"><table><thead><tr><th>Date</th><th class="n">Boxes</th><th class="n">Sales</th><th class="n">Earned</th><th class="n hide-sm">Expenses</th><th class="n">Net</th></tr></thead><tbody id="tDaily"></tbody></table></div>
+          <div class="tbl"><table><thead><tr><th>Date</th><th class="n hide-sm">Boxes</th><th class="n">Sales</th><th class="n">Earned</th><th class="n hide-sm">Expenses</th><th class="n">Net</th></tr></thead><tbody id="tDaily"></tbody></table></div>
         </div>
       </div>
       <div class="pane stack" data-sec="rates" data-label="Rate tracker" hidden>
         <div class="card">
           <header><h3>Rate per box, day by day</h3><span class="note">Lowest · average · highest selling rate</span></header>
-          <div class="tbl"><table><thead><tr><th>Fruit</th><th>Date</th><th class="n">Boxes</th><th class="n hide-sm">Low</th><th class="n">Avg</th><th class="n hide-sm">High</th><th>Change</th></tr></thead><tbody id="tRates"></tbody></table></div>
+          <div class="tbl"><table><thead><tr><th>Fruit</th><th>Date</th><th class="n hide-sm">Boxes</th><th class="n hide-sm">Low</th><th class="n">Avg</th><th class="n hide-sm">High</th><th>Change</th></tr></thead><tbody id="tRates"></tbody></table></div>
         </div>
       </div>
       <div class="pane stack" data-sec="vend" data-label="Vendors" hidden>
@@ -525,8 +630,7 @@ footer.site svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
           <p class="muted" style="font-size:.78rem;margin:12px 0 0">Payable = sales less commission for consignment lots, or boxes × buy rate for bought lots. Rent, coolie and charity on a bill are not taken off here.</p>
         </div>
       </div>
-      <div class="pane stack" data-sec="buyers" data-label="Customers" hidden>
-        <div class="card"><header><h3>Top buyers</h3><span class="note">Sales value in the period</span></header><div class="hbars" id="buyers"></div></div>
+      <div class="pane stack" data-sec="buyers" data-label="Money to collect" hidden>
         <div class="card"><header><h3>Money to collect</h3><span class="note">Customers with a balance (all time)</span></header><div class="hbars" id="owed"></div></div>
       </div>
       <div class="pane stack" data-sec="cashx" data-label="Cash &amp; expenses" hidden>
@@ -540,7 +644,7 @@ footer.site svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
 </main>
 
 <footer class="site"><div class="wrap">
-  <span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52.8 20 L32 8 L11.2 20 L11.2 44 L32 56 L52.8 44" fill="none" stroke="#10231C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52.8" cy="32" r="5.5" fill="#E0453A"/></svg><b>Carbon AI Desk</b> by Carbon AI Labs · carbonailabs.in</span>
+  <span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52.8 20 L32 8 L11.2 20 L11.2 44 L32 56 L52.8 44" fill="none" stroke="#F5F5F7" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52.8" cy="32" r="5.5" fill="#38BDF8"/></svg><b>Carbon AI Desk</b> by Carbon AI Labs · carbonailabs.in</span>
   <span>Sample data from the ASS Fruits sheets, dates moved to this week</span>
 </div></footer>
 
@@ -686,7 +790,7 @@ function kpis1(){
   const cin=S.cash.filter(x=>x.date===TODAY&&x.dir==='in').reduce((a,x)=>a+x.amt,0);
   const ex=S.exp.filter(x=>x.date===TODAY).reduce((a,x)=>a+x.amt,0);
   const due=S.cust.reduce((a,c)=>a+Math.max(0,custBal(c.name)),0);
-  $('#kpi1').innerHTML=kpi("Today's sales",rsShort(sales),`${num(boxes)} boxes · ${t.length} bills`)+kpi('Cash in today',rsShort(sales-credit+cin),`Cash/UPI sales + ${rs(cin)} received`)+kpi('Credit given today',rsShort(credit),'Sold on credit',credit?'':'ok')+kpi('Customers owe you',rsShort(due),`${S.cust.filter(c=>custBal(c.name)>0).length} customers`,due>0?'alert':'ok')+kpi('Expenses today',rs(ex),S.exp.filter(x=>x.date===TODAY).map(x=>x.head).join(', ')||'None yet');
+  $('#kpi1').innerHTML=kpi("Today's sales",rs(sales),`${num(boxes)} boxes sold today`,'hot')+kpi('Cash in today',rs(sales-credit+cin),'Cash, UPI and money received')+kpi('Customers owe you',rs(due),`${S.cust.filter(c=>custBal(c.name)>0).length} customers to collect from`,due>0?'alert':'ok');
 }
 function saleHint(){
   const f=$('#fSale'),l=lotById(f.lot.value);if(!l){$('#saleHint').innerHTML='Add a lot first (Stock arrival).';return}
@@ -719,7 +823,7 @@ function renderSheet(){
 }
 function renderLots(){
   $('#tLots').innerHTML=S.lots.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(l=>{const left=leftOf(l),used=soldOf(l.id)>0;
-    return `<tr><td>${dShort(l.date)}</td><td><span class="dotp" style="background:${colorOf(l.product)}"></span>${esc(lotName(l))}</td><td>${l.deal==='own'?'<span class="pill p-info">Bought</span>':'<span class="pill p-good">Commission</span>'}</td><td class="n">${l.boxes}</td><td class="n hide-sm">${l.deal==='own'?num(l.buy):'—'}</td><td class="n">${left}</td><td>${used?'':`<button class="x" data-del="lots:${l.id}" aria-label="Remove lot">×</button>`}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">No lots yet.</td></tr>';
+    return `<tr><td class="hide-sm">${dShort(l.date)}</td><td><span class="dotp" style="background:${colorOf(l.product)}"></span>${esc(lotName(l))}</td><td class="hide-sm">${l.deal==='own'?'<span class="pill p-info">Bought</span>':'<span class="pill p-good">Commission</span>'}</td><td class="n">${l.boxes}</td><td class="n hide-sm">${l.deal==='own'?num(l.buy):'—'}</td><td class="n">${left}</td><td>${used?'':`<button class="x" data-del="lots:${l.id}" aria-label="Remove lot">×</button>`}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">No lots yet.</td></tr>';
 }
 function renderCash(){
   $('#tCash').innerHTML=S.cash.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(x=>`<tr><td>${dShort(x.date)}</td><td>${esc(x.party)}</td><td class="hide-sm muted">${esc(x.note)}</td><td class="n pos">${x.dir==='in'?num(x.amt):''}</td><td class="n">${x.dir==='out'?num(x.amt):''}</td><td><button class="x" data-del="cash:${x.id}" aria-label="Remove entry">×</button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">No entries.</td></tr>';
@@ -738,7 +842,7 @@ function renderExp(){
 }
 function renderCust(){
   $('#tCust').innerHTML=S.cust.map(c=>{const cr=S.sales.filter(s=>s.cust===c.name&&s.pay==='Credit').reduce((a,s)=>a+amt(s),0)+(+c.opening||0);const rc=S.cash.filter(x=>x.party===c.name&&x.dir==='in').reduce((a,x)=>a+x.amt,0);const b=custBal(c.name);return {c,cr,rc,b}}).sort((a,b)=>b.b-a.b)
-    .map(({c,cr,rc,b})=>`<tr><td>${esc(c.name)}</td><td class="hide-sm muted">${esc(c.phone)||'—'}</td><td class="n">${num(cr)}</td><td class="n">${num(rc)}</td><td class="n ${b>0?'neg':'pos'}">${num(b)}</td></tr>`).join('');
+    .map(({c,cr,rc,b})=>`<tr><td>${esc(c.name)}</td><td class="hide-sm muted">${esc(c.phone)||'—'}</td><td class="n hide-sm">${num(cr)}</td><td class="n">${num(rc)}</td><td class="n ${b>0?'neg':'pos'}">${num(b)}</td></tr>`).join('');
   const name=$('#stmtCust').value;const c=S.cust.find(x=>x.name===name);if(!c){$('#tStmt').innerHTML='';return}
   const ev=[];S.sales.filter(s=>s.cust===name&&s.pay==='Credit').forEach(s=>ev.push({d:s.date,p:`${lotById(s.lot)?.product||''} ${s.qty}×${num(s.rate)}`,dr:amt(s),cr:0}));
   S.cash.filter(x=>x.party===name&&x.dir==='in').forEach(x=>ev.push({d:x.date,p:'Cash received'+(x.note?' · '+x.note:''),dr:0,cr:x.amt}));
@@ -814,7 +918,7 @@ function waText(b,no){
 function renderBill(){
   $$('[data-btype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.btype===BT));
   $('#paper').innerHTML=billHTML(billData(),S.settings.nextBill,false);VIEW=null;updWa();
-  $('#tBills').innerHTML=S.bills.slice().reverse().map(b=>`<tr><td class="mono">${b.no}</td><td>${dShort(b.date)}</td><td>${esc(b.type)}</td><td>${esc(b.to)}</td><td class="n">${num(b.amount)}</td><td><button class="x" data-view="${b.no}">View</button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">No saved bills yet.</td></tr>';
+  $('#tBills').innerHTML=S.bills.slice().reverse().map(b=>`<tr><td class="mono">${b.no}</td><td class="hide-sm">${dShort(b.date)}</td><td class="hide-sm">${esc(b.type)}</td><td>${esc(b.to)}</td><td class="n">${num(b.amount)}</td><td><button class="x" data-view="${b.no}">View</button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">No saved bills yet.</td></tr>';
 }
 
 /* ======================= PAGE 2 ======================= */
@@ -824,7 +928,9 @@ function kpis2(){
   const boxes=ss.reduce((a,s)=>a+s.qty,0),sales=ss.reduce((a,s)=>a+amt(s),0),earn=ss.reduce((a,s)=>a+earnOf(s),0);
   const ex=S.exp.filter(x=>inR(x.date,r)).reduce((a,x)=>a+x.amt,0);
   const recv=S.lots.filter(l=>inR(l.date,r)).reduce((a,l)=>a+l.boxes,0);
-  $('#kpi2').innerHTML=kpi('Boxes in stock',num(stock),`${openLots} lots still open`)+kpi('Boxes in / sold',`${num(recv)} / ${num(boxes)}`,'Arrived vs sold in period')+kpi('Sales',rsShort(sales),`Avg ${boxes?rs(sales/boxes):'—'} per box`)+kpi('Earned',rsShort(earn),'Commission + margin',earn<0?'alert':'ok')+kpi('Net after expenses',rsShort(earn-ex),`Expenses ${rs(ex)}`,earn-ex<0?'alert':'');
+  const old=S.lots.filter(l=>leftOf(l)>0&&daysBetween(l.date,TODAY)>=AGE_DAYS),oldB=old.reduce((a,l)=>a+leftOf(l),0);
+  const pl={'0':'today','2':'last 3 days','6':'last 7 days','29':'last 30 days','all':'all time'}[PERIOD]||'this period';
+  $('#kpi2').innerHTML=kpi('Boxes in stock',num(stock),`${openLots} lots in the shop`,'hot')+kpi('Old stock, sell first',num(oldB)+' boxes',oldB?`${old.length} lots in for ${AGE_DAYS}+ days`:'All stock is fresh',oldB?'alert':'ok')+kpi(`Profit, ${pl}`,rs(earn-ex),`Earned ${rs(earn)} less expenses ${rs(ex)}`,earn-ex<0?'alert':'ok');
 }
 function attention(){
   const r=range(),items=[];
@@ -841,10 +947,10 @@ function attention(){
 function onhand(){
   const avgRate=id=>{const ss=S.sales.filter(s=>s.lot===id);const q=ss.reduce((a,s)=>a+s.qty,0);return q?ss.reduce((a,s)=>a+amt(s),0)/q:0};
   const open=S.lots.filter(l=>leftOf(l)>0).sort((a,b)=>a.date.localeCompare(b.date));
-  $('#tOnhand').innerHTML=open.map(l=>{const sold=soldOf(l.id),pct=Math.round(sold/l.boxes*100),age=daysBetween(l.date,TODAY);return `<tr><td><span class="dotp" style="background:${colorOf(l.product)}"></span>${esc(lotName(l))} ${age>=AGE_DAYS?'<span class="pill p-warn">'+age+'d</span>':''}</td><td class="hide-sm">${dShort(l.date)}</td><td class="n">${l.boxes}</td><td class="n">${sold}</td><td class="n"><b>${l.boxes-sold}</b></td><td><div class="prog" data-tip="<b>${pct}% sold</b>${sold} of ${l.boxes} boxes"><i style="width:${pct}%"></i></div></td><td class="n hide-sm">${avgRate(l.id)?num(avgRate(l.id)):'—'}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">Everything is sold. Add the next lot under Stock arrival.</td></tr>';
+  $('#tOnhand').innerHTML=open.map(l=>{const sold=soldOf(l.id),pct=Math.round(sold/l.boxes*100),age=daysBetween(l.date,TODAY);return `<tr><td><span class="dotp" style="background:${colorOf(l.product)}"></span>${esc(lotName(l))} ${age>=AGE_DAYS?'<span class="pill p-warn">'+age+'d</span>':''}</td><td class="hide-sm">${dShort(l.date)}</td><td class="n hide-sm">${l.boxes}</td><td class="n hide-sm">${sold}</td><td class="n"><b>${l.boxes-sold}</b></td><td><div class="prog" data-tip="<b>${pct}% sold</b>${sold} of ${l.boxes} boxes"><i style="width:${pct}%"></i></div></td><td class="n hide-sm">${avgRate(l.id)?num(avgRate(l.id)):'—'}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">Everything is sold. Add the next lot under Stock arrival.</td></tr>';
   const done=S.lots.filter(l=>leftOf(l)<=0);
   $('#tCleared').innerHTML=done.map(l=>{const ss=S.sales.filter(s=>s.lot===l.id);const last=ss.map(s=>s.date).sort().pop()||l.date;const v=ss.reduce((a,s)=>a+amt(s),0);return {l,days:daysBetween(l.date,last)+1,v,avg:v/l.boxes}}).sort((a,b)=>a.days-b.days)
-    .map(x=>`<tr><td><span class="dotp" style="background:${colorOf(x.l.product)}"></span>${esc(lotName(x.l))}</td><td class="n">${x.l.boxes}</td><td class="n">${x.days}</td><td class="n">${num(x.avg)}</td><td class="n">${num(x.v)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No lot fully sold yet.</td></tr>';
+    .map(x=>`<tr><td><span class="dotp" style="background:${colorOf(x.l.product)}"></span>${esc(lotName(x.l))}</td><td class="n hide-sm">${x.l.boxes}</td><td class="n">${x.days}</td><td class="n hide-sm">${num(x.avg)}</td><td class="n">${num(x.v)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No lot fully sold yet.</td></tr>';
 }
 function margin(){
   const r=range();
@@ -888,13 +994,13 @@ function daily(){
       if(i%every===0)s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${x.d===TODAY?'Today':dShort(x.d)}</text>`});
     $('#daily').innerHTML=s+'</svg>';
   }
-  $('#tDaily').innerHTML=data.slice().reverse().map(x=>{const ss=S.sales.filter(s=>s.date===x.d);const q=ss.reduce((a,s)=>a+s.qty,0),e=ss.reduce((a,s)=>a+earnOf(s),0),ex=S.exp.filter(z=>z.date===x.d).reduce((a,z)=>a+z.amt,0);if(!q&&!ex)return '';return `<tr><td>${dShort(x.d)}</td><td class="n">${q}</td><td class="n">${num(x.t)}</td><td class="n">${num(e)}</td><td class="n hide-sm">${num(ex)}</td><td class="n ${e-ex<0?'neg':''}">${num(e-ex)}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">Nothing in this period.</td></tr>';
+  $('#tDaily').innerHTML=data.slice().reverse().map(x=>{const ss=S.sales.filter(s=>s.date===x.d);const q=ss.reduce((a,s)=>a+s.qty,0),e=ss.reduce((a,s)=>a+earnOf(s),0),ex=S.exp.filter(z=>z.date===x.d).reduce((a,z)=>a+z.amt,0);if(!q&&!ex)return '';return `<tr><td>${dShort(x.d)}</td><td class="n hide-sm">${q}</td><td class="n">${num(x.t)}</td><td class="n">${num(e)}</td><td class="n hide-sm">${num(ex)}</td><td class="n ${e-ex<0?'neg':''}">${num(e-ex)}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">Nothing in this period.</td></tr>';
 }
 function rates(){
   const r=range(),rows=[];
   products().forEach(p=>{let prev=null;dayList(r).forEach(d=>{const ss=S.sales.filter(s=>s.date===d&&lotById(s.lot)?.product===p);const q=ss.reduce((a,s)=>a+s.qty,0);if(!q)return;const avg=ss.reduce((a,s)=>a+amt(s),0)/q;
     rows.push({p,d,q,lo:Math.min(...ss.map(s=>s.rate)),hi:Math.max(...ss.map(s=>s.rate)),avg,ch:prev?(avg-prev)/prev:null});prev=avg})});
-  $('#tRates').innerHTML=rows.map(x=>`<tr><td><span class="dotp" style="background:${colorOf(x.p)}"></span>${esc(x.p)}</td><td>${dShort(x.d)}</td><td class="n">${x.q}</td><td class="n hide-sm">${num(x.lo)}</td><td class="n"><b>${num(x.avg)}</b></td><td class="n hide-sm">${num(x.hi)}</td><td>${x.ch===null?'<span class="muted">—</span>':Math.abs(x.ch)<.005?'<span class="pill p-info">Same</span>':x.ch>0?`<span class="pill p-good">▲ ${(x.ch*100).toFixed(1)}%</span>`:`<span class="pill p-bad">▼ ${(-x.ch*100).toFixed(1)}%</span>`}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">No sales in this period.</td></tr>';
+  $('#tRates').innerHTML=rows.map(x=>`<tr><td><span class="dotp" style="background:${colorOf(x.p)}"></span>${esc(x.p)}</td><td>${dShort(x.d)}</td><td class="n hide-sm">${x.q}</td><td class="n hide-sm">${num(x.lo)}</td><td class="n"><b>${num(x.avg)}</b></td><td class="n hide-sm">${num(x.hi)}</td><td>${x.ch===null?'<span class="muted">—</span>':Math.abs(x.ch)<.005?'<span class="pill p-info">Same</span>':x.ch>0?`<span class="pill p-good">▲ ${(x.ch*100).toFixed(1)}%</span>`:`<span class="pill p-bad">▼ ${(-x.ch*100).toFixed(1)}%</span>`}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">No sales in this period.</td></tr>';
 }
 function vendors(){
   $('#tVend').innerHTML=vendorCodes().map(v=>({v,...vendorStats(v)})).sort((a,b)=>b.owe-a.owe).map(x=>`<tr><td><b>${esc(x.v)}</b></td><td class="n">${x.inB}</td><td class="n">${x.sold}</td><td class="n hide-sm">${num(x.sales)}</td><td class="n hide-sm">${num(x.payable)}</td><td class="n hide-sm">${num(x.paid)}</td><td class="n ${x.owe>0?'neg':'pos'}">${num(x.owe)}</td></tr>`).join('');
@@ -902,7 +1008,6 @@ function vendors(){
 function hbars(el,rows,color){const max=Math.max(1,...rows.map(r=>r.v));$(el).innerHTML=rows.map(r=>`<div class="hbar"><span>${esc(r.k)}</span><div class="track" tabindex="0" data-tip="<b>${esc(r.k)}</b>${r.tip}"><i style="width:${Math.max(1,r.v/max*100)}%;background:${color}"></i></div><span class="v">${rs(r.v)}</span></div>`).join('')||'<div class="empty">Nothing in this period.</div>'}
 function buyers(){
   const r=range(),m={};S.sales.filter(s=>inR(s.date,r)).forEach(s=>{(m[s.cust]=m[s.cust]||{v:0,q:0}).v+=amt(s);m[s.cust].q+=s.qty});
-  hbars('#buyers',Object.entries(m).map(([k,x])=>({k,v:x.v,tip:`${x.q} boxes · ${rs(x.v)}`})).sort((a,b)=>b.v-a.v).slice(0,10),'var(--accent)');
   hbars('#owed',S.cust.map(c=>({k:c.name,v:custBal(c.name)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).map(x=>({...x,tip:`Balance ${rs(x.v)}`})),'var(--warn)');
 }
 function cashx(){
@@ -1122,6 +1227,49 @@ mountNav('#nav1','#page-billing','assfruits.sec.billing');
 mountNav('#nav2','#page-stock','assfruits.sec.stock');
 renderAll();route();syncLabel();initSync();
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{margin();daily()},200)});
+</script>
+<script>
+/* Studio Desk mint hex flow behind the glass */
+(() => {
+ const w = window, doc = document, reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ink = '190,214,204', acc = '52,211,153', glow = '52,211,153';
+ const strength = 0.14, fillMax = 0.34, haze = 0.16;
+ const setH = () => { const h = doc.querySelector('header.top'); if (h) doc.documentElement.style.setProperty('--hdh', h.offsetHeight + 'px'); };
+ setH(); w.addEventListener('resize', setH);
+ const c = doc.createElement('canvas'); c.className = 'cg-hex'; c.setAttribute('aria-hidden', 'true'); doc.body.appendChild(c);
+ const ctx = c.getContext('2d'); if (!ctx) return;
+ let wd = 0, ht = 0, run = false, raf = 0, last = 0; const dpr = Math.min(w.devicePixelRatio || 1, 2), t0 = performance.now();
+ const size = () => { wd = Math.max(1, w.innerWidth); ht = Math.max(1, w.innerHeight); c.width = Math.round(wd * dpr); c.height = Math.round(ht * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+ const hex = (cx, cy, r) => { ctx.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 180 * (60 * k - 90); k ? ctx.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)) : ctx.moveTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); } ctx.closePath(); };
+ const flows = t => { const m = Math.max(wd, ht); return [
+   [wd * (0.28 + 0.22 * Math.sin(t * 0.00031)), ht * (0.42 + 0.30 * Math.cos(t * 0.00023)), m * 0.30],
+   [wd * (0.74 + 0.20 * Math.cos(t * 0.00027 + 1.3)), ht * (0.72 + 0.22 * Math.sin(t * 0.00019 + 2.1)), m * 0.26],
+   [wd * (0.50 + 0.38 * Math.sin(t * 0.00017 + 4.0)), ht * (0.18 + 0.30 * (1 + Math.sin(t * 0.00013 + 0.7))), m * 0.20]]; };
+ function draw(t) {
+  ctx.clearRect(0, 0, wd, ht);
+  const small = wd < 600, R = small ? 26 : 30, hw = Math.sqrt(3) * R, vh = 1.5 * R, fl = flows(t);
+  const ox = small ? wd * (0.62 + 0.18 * Math.sin(t * 0.00008)) : wd * (0.78 + 0.08 * Math.sin(t * 0.00008));
+  const oy = small ? Math.min(ht, 700) * (0.38 + 0.1 * Math.cos(t * 0.00007)) : ht * (0.3 + 0.12 * Math.cos(t * 0.00007));
+  const diag = small ? 640 : Math.sqrt(wd * wd + ht * ht);
+  for (const [fx, fy, fr] of fl) { const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, fr); g.addColorStop(0, `rgba(${glow},${haze})`); g.addColorStop(1, `rgba(${glow},0)`); ctx.fillStyle = g; ctx.fillRect(fx - fr, fy - fr, fr * 2, fr * 2); }
+  ctx.lineWidth = 1;
+  for (let row = -1, cy = -vh; cy < ht + vh; row++, cy += vh) for (let cx = (row % 2 ? hw / 2 : 0) - hw; cx < wd + hw; cx += hw) {
+   const dx = cx - ox, dy = cy - oy, d = Math.sqrt(dx * dx + dy * dy);
+   const wv = Math.sin(d * 0.016 - t * 0.0013), fall = Math.max(0, 1 - d / (diag * 0.85)), lift = Math.max(0, wv);
+   hex(cx, cy - lift * 4, R * (0.9 + 0.08 * wv));
+   let lit = 0; for (const [fx, fy, fr] of fl) { const ex = (cx - fx) / fr, ey = (cy - fy) / fr; lit += Math.exp(-3 * (ex * ex + ey * ey)); }
+   lit = Math.min(1, lit * (0.75 + 0.25 * lift) + (wv > 0.6 ? (wv - 0.6) * 0.5 * fall : 0));
+   if (lit > 0.03) { ctx.fillStyle = `rgba(${glow},${(fillMax * lit).toFixed(3)})`; ctx.fill(); }
+   ctx.strokeStyle = `rgba(${ink},${(strength * fall * (0.22 + 0.78 * lift)).toFixed(3)})`; ctx.stroke();
+   if (wv > 0.82 && fall > 0.25) { ctx.strokeStyle = `rgba(${acc},${(strength * 1.6 * fall * (wv - 0.82) / 0.18).toFixed(3)})`; ctx.stroke(); }
+  }
+ }
+ const loop = now => { if (!run) return; if (now - last > 33) { draw(now - t0); last = now; } raf = requestAnimationFrame(loop); };
+ const start = () => { if (run || reduce) return; run = true; raf = requestAnimationFrame(loop); }, stop = () => { run = false; cancelAnimationFrame(raf); };
+ size(); draw(9000); let lw = wd, lh = ht;
+ w.addEventListener('resize', () => { if (Math.abs(w.innerWidth - lw) < 2 && Math.abs(w.innerHeight - lh) < 80) return; lw = w.innerWidth; lh = w.innerHeight; size(); draw(performance.now() - t0); });
+ doc.addEventListener('visibilitychange', () => doc.hidden ? stop() : start()); start();
+})();
 </script>
 </body>
 </html>
