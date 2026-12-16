@@ -1,0 +1,169 @@
+:root {
+  /* Carbon AI Labs ground + Evo accent (Electric Blue). Crimson only in the logo node and "AI". */
+  --bg: #09080A; --panel: rgba(28,27,31,.62); --panel-2: rgba(255,255,255,.06); --line: rgba(255,255,255,.14);
+  --text: #F3EEEE; --muted: #a8a3a6; --crimson: #E0453A;
+  --learn: #3D8BFF; --accent: #3D8BFF; --accent-text: #6AA8FF; --faint: #8E898C; --accent-fill: #2B6FE6; --accent-deep: #0B2A66;
+  --ok: #30D158; --bad: #FF6B61; --warn: #FF9F0A;
+  /* frosted glass (Carbon UI template, tinted blue) */
+  --frost-a: rgba(34,32,38,.62); --frost-b: rgba(14,13,17,.58); --frost-c: rgba(18,48,110,.42);
+  --frost-hl: rgba(255,255,255,.16); --blur: blur(10px) saturate(170%);
+  --sheen: linear-gradient(115deg, transparent 28%, rgba(255,255,255,.05) 40%, transparent 54%);
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+html, body { margin: 0; background: transparent; color: var(--text); font: 17px/1.65 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+p, li { max-width: 68ch; }
+/* Keyboard focus: always visible, never colour-only */
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 99; background: var(--accent-fill); color: #fff; padding: 8px 14px; border-radius: 8px; }
+.skip:focus { left: 8px; }
+body::before { content: ""; position: fixed; inset: 0; background: var(--bg); z-index: -2; }
+.cg-hex { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+/* glass surfaces */
+.top, .step, .plan, .lesson-row, .explain, .practice, .auth {
+  background: var(--sheen), linear-gradient(170deg, var(--frost-a) 0%, var(--frost-b) 55%, var(--frost-c) 100%);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  box-shadow: inset 0 1px 0 var(--frost-hl), 0 18px 40px -24px rgba(0,0,0,.85); }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+code { font-family: var(--mono); font-size: .9em; background: var(--panel-2); padding: 1px 6px; border-radius: 4px; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; outline: none; }
+
+/* Header + lockup: "Carbon AI" line and product word, same size and weight */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+/* The standard Carbon C: shape and crimson node never change; only the C's colour follows the product. */
+.cmark { width: 38px; height: 38px; color: var(--learn); flex: none; }
+.words { display: flex; flex-direction: column; font-weight: 700; font-size: 15px; line-height: 1.15; }
+.words .c { color: var(--text); } .words .ai { color: var(--crimson); } .words .prod { color: var(--accent); }
+.top nav { display: flex; gap: 18px; align-items: center; font-size: 15px; }
+.top nav a { color: #C9C4C7; text-decoration: none; }
+.foot { background: rgba(9,8,10,.6); text-align: center; color: var(--muted); font-size: 14px; padding: 24px; border-top: 1px solid var(--line); }
+
+/* Buttons and inputs */
+.btn { min-height: 40px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); padding: 9px 16px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+input, select, textarea { font: inherit; color: var(--text); background: rgba(9,8,10,.55); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--learn); outline-offset: 1px; }
+
+/* Home */
+.hero { padding: 40px 0 24px; max-width: 760px; }
+.hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em; }
+.hero h1 em { font-style: normal; color: var(--accent-text); }
+.hero p { color: var(--muted); font-size: 18px; margin: 0 0 22px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 36px; }
+.step { border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 15px; color: var(--muted); }
+.step b { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+.step .n { color: var(--accent-text); font-family: var(--mono); font-size: 13px; }
+h2.sec { font-size: 22px; margin: 8px 0 14px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+.plan { border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.plan.locked { border-style: dashed; } .plan.locked h3 { color: var(--muted); }
+.plan .tag { color: var(--muted); font-size: 14px; }
+.plan h3 { margin: 0; font-size: 19px; }
+.plan .price { font-size: 15px; font-weight: 600; color: var(--accent-text); }
+.plan p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+.bar { height: 6px; background: var(--panel-2); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); }
+
+/* Plan page */
+.crumb { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+.crumb a { color: var(--muted); }
+.lesson-list { display: grid; gap: 10px; margin: 18px 0; }
+.lesson-row { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+.lesson-row:hover { border-color: var(--muted); }
+.lesson-row .num { font-family: var(--mono); color: var(--muted); width: 28px; }
+.lesson-row .t { flex: 1; font-weight: 600; }
+.lesson-row .m { color: var(--muted); font-size: 14px; }
+.lesson-row.soon { pointer-events: none; border-style: dashed; } .lesson-row.soon .t { color: var(--muted); font-weight: 500; }
+.state { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.state.done { color: #04140A; background: var(--ok); border-color: var(--ok); }
+
+/* Lesson: explain on the left, practice panel on the right */
+.lesson { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px; align-items: start; }
+.lesson h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+.lesson .meta { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+.explain { border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.explain p { margin: 0 0 14px; }
+.practice { border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 14px; padding: 20px; position: sticky; top: 84px; }
+.practice-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 10px; }
+.practice .prompt { margin: 0 0 14px; }
+.tip { background: var(--panel-2); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 15px; }
+pre.sample { font-family: var(--mono); font-size: 14px; line-height: 1.6; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 0 0 14px; white-space: pre-wrap; }
+
+.nest .ring { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 15px; color: #C9C4C7; }
+.nest .ring b { color: var(--text); margin-right: 4px; }
+.nest .r1 { background: #1f1e23; } .nest .r2 { background: #242329; } .nest .r3 { background: #2a2930; border-color: #45424d; } .nest .r4 { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: var(--accent); }
+.nest { margin-bottom: 14px; }
+
+.brief { background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+.brief-from { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+.brief p { margin: 0; }
+.brief .who { font-style: normal; color: var(--muted); }
+ul.files { padding-left: 18px; margin: 0 0 14px; font-size: 15px; color: #C9C4C7; }
+ul.files a { font-family: var(--mono); font-weight: 500; margin-right: 6px; }
+
+/* Practice widgets */
+.sort-row { display: grid; grid-template-columns: 1fr 170px 26px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.sort-row select { padding: 7px 8px; font-size: 15px; }
+.mark-ok { color: var(--ok); font-weight: 700; } .mark-bad { color: var(--bad); font-weight: 700; }
+.editor-wrap { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.editor-tab { background: var(--panel-2); font-family: var(--mono); font-size: 13px; color: var(--muted); padding: 6px 12px; border-bottom: 1px solid var(--line); }
+textarea.editor { width: 100%; min-height: 260px; border: 0; border-radius: 0; font-family: var(--mono); font-size: 15px; line-height: 1.6; resize: vertical; background: var(--bg); }
+.checks { list-style: none; padding: 0; margin: 12px 0 0; font-size: 15px; }
+.checks li { padding: 3px 0; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+.result { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 15px; font-weight: 600; border-left: 4px solid currentColor; }
+.result.ok { background: rgba(48,209,88,.14); color: var(--ok); }
+.result.bad { background: rgba(255,107,97,.14); color: var(--bad); }
+.result.info { background: var(--panel-2); color: var(--muted); font-weight: 500; }
+.q { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.q:last-of-type { border-bottom: 0; }
+.q .qq { font-weight: 600; margin-bottom: 4px; }
+.q .hint { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+.q .row { display: flex; gap: 8px; }
+.q .row input { flex: 1; min-width: 0; }
+.q .fb { font-size: 14px; margin-top: 6px; min-height: 1em; }
+ol.tryit { font-size: 15px; color: #C9C4C7; padding-left: 20px; }
+.ai-note { font-size: 14px; color: var(--muted); }
+.ai-box { margin-top: 12px; background: var(--panel-2); border-radius: 8px; padding: 12px 14px; font-size: 15px; white-space: pre-wrap; }
+
+/* Sign in */
+.auth { max-width: 420px; margin: 40px auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+.auth h1 { margin: 0 0 6px; font-size: 24px; }
+.auth p { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+.auth label { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 4px; }
+.auth input { width: 100%; }
+
+@media (max-width: 860px) {
+  .lesson { grid-template-columns: minmax(0, 1fr); }
+  .practice { position: static; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .sort-row { grid-template-columns: 1fr; }
+}
+
+/* Lesson body: the most-read text gets the most comfortable setting */
+.explain { font-size: 17px; line-height: 1.7; }
+.explain p, .practice .prompt { color: #E6E1E3; }
+
+/* Comfort and accessibility preferences */
+@media (prefers-reduced-transparency: reduce) {
+  .top, .step, .plan, .lesson-row, .explain, .practice, .auth { background: #18171C; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --muted: #D4D0D2; --line: rgba(255,255,255,.4); --accent-text: #9CC4FF; }
+  .top, .step, .plan, .lesson-row, .explain, .practice, .auth { background: #111014; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .cg-hex { display: none; }
+}
+@media (forced-colors: active) { .cg-hex { display: none; } .btn, .state, .result { border: 1px solid CanvasText; } }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* #app takes focus on page change for screen readers; no ring needed there */
+#app:focus, #app:focus-visible { outline: none; }
+
+/* Phones: 16px fields stop iOS from zooming in on tap */
+@media (max-width: 760px) { input, select, textarea, textarea.editor { font-size: 16px; } }

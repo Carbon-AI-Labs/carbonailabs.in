@@ -1,0 +1,16 @@
+product_id,name,category,price_inr,unit_cost_inr
+1,Filter Coffee,Coffee,60,18
+2,Cappuccino,Coffee,160,45
+3,Cold Brew,Coffee,190,55
+4,Masala Chai,Tea,50,12
+5,Green Tea,Tea,90,20
+6,Hot Chocolate,Beverages,180,60
+7,Fresh Lime Soda,Beverages,80,18
+8,Butter Croissant,Bakery,120,48
+9,Banana Bread,Bakery,110,35
+10,Chocolate Brownie,Bakery,140,50
+11,Paneer Sandwich,Food,180,70
+12,Veg Puff,Food,40,14
+13,Mini Idli Bowl,Food,130,40
+14,Avocado Toast,Food,260,120
+15,Pesto Pasta,Food,280,105
