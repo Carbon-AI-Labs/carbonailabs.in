@@ -125,6 +125,7 @@ html,body{overflow-x:clip}
 .sample-note{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--warnbg);border:2px dashed #E2AE52;color:#6B3D00;font-size:14.5px}
 .sample-note b{font-family:var(--hd);font-weight:600}
 .sample-note button{margin-left:auto}
+.sample-note>span:first-child{align-self:flex-start;margin-top:2px}
 
 /* ---------- cards ---------- */
 .card{position:relative;background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:5px 5px 0 var(--sh,var(--skyp))}
@@ -136,6 +137,7 @@ html,body{overflow-x:clip}
 .ct .bub svg{width:16px;height:16px;stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .grow{display:flex;flex-direction:column;gap:10px}
 .grid2{display:grid;gap:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
 .grid3{display:grid;gap:14px}
 @media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}.span2{grid-column:1/-1}}
 @media (min-width:1024px){.g-rx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start}.g-rx .sticky{position:sticky;top:86px}}
@@ -179,7 +181,10 @@ input::placeholder,textarea::placeholder{color:#8481A8;font-weight:500}
 .acts.end{justify-content:flex-end}
 .x{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:18px;display:grid;place-items:center;flex:none;color:var(--ink)}
 .link{background:none;border:0;padding:6px 4px;min-height:44px;color:var(--grape);font:700 15px var(--bd);text-decoration:underline;text-underline-offset:3px}
-.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--lilacw);border:2px solid var(--soft);gap:2px;flex-wrap:wrap}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--lilacw);border:2px solid var(--soft);gap:2px;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;white-space:nowrap}
+@media (max-width:420px){.seg button{padding:6px 11px;font-size:14.5px}}
 .seg button{min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:transparent;font:600 15px var(--hd);color:var(--ink);transition:background .25s var(--spring),color .2s}
 .seg button[aria-pressed=true]{background:var(--grape);color:#fff;box-shadow:0 2px 0 var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -197,8 +202,8 @@ input::placeholder,textarea::placeholder{color:#8481A8;font-weight:500}
 .search{position:relative}
 .search svg{position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;stroke:var(--muted);stroke-width:2.2;fill:none}
 .search input{padding-left:40px}
-.info{width:44px;height:44px;border-radius:50%;border:2px solid var(--soft);background:#fff;font:italic 700 15px Georgia,serif;color:var(--grape);flex:none;display:grid;place-items:center}
-.info[aria-expanded=true]{background:var(--grape);color:#fff;border-color:var(--line)}
+.info:not(.pill){width:44px;height:44px;border-radius:50%;border:2px solid var(--soft);background:#fff;font:italic 700 15px Georgia,serif;color:var(--grape);flex:none;display:grid;place-items:center}
+.info:not(.pill)[aria-expanded=true]{background:var(--grape);color:#fff;border-color:var(--line)}
 .tip{background:var(--lilacw);border:2px solid var(--soft);border-radius:14px;padding:10px 12px;font-size:14.5px;margin-bottom:10px;animation:lnIn .3s var(--spring)}
 
 /* ---------- status pills (always icon + word) ---------- */
@@ -743,10 +748,10 @@ const REASONS=['Fever','Cough & cold','Breathing','Tummy trouble','Vaccination',
 /* S = the clinic book (appointments, bills, follow-ups, settings): saved on the device and in SharePoint.
    P = patients and their visits (history, diagnosis, prescriptions): saved on the device and in Supabase. */
 const KEY='jrkids.clinic.v1',PKEY='jrkids.patients.v1',RKEY='jrkids.role';
-const DEF_SETTINGS={doctor:'',qual:'',reg:'',phone:'94887 37351',address:'# 326, MKN Road, Alandur, Chennai - 600 016',upi:'',payee:'JR Kids Clinic',
+const DEF_SETTINGS={doctor:'Dr. Rini Susan G.',qual:'',reg:'',phone:'94887 37351',address:'# 326, MKN Road, Alandur, Chennai - 600 016',upi:'',payee:'JR Kids Clinic',
   sessions:[['10:00','13:00'],['17:00','20:30']],slot:15,closed:[],fees:SAMPLE_FEES.map(f=>({...f})),feesSample:true,nextBill:1,pin:'',myMeds:[]};
 let S,P;
-function norm(){S.appts||=[];S.bills||=[];S.fups||=[];S.del||=[];S.meta||={};S.settings=Object.assign({},DEF_SETTINGS,S.settings||{});P.patients||=[];P.visits||=[];P.out||=[];P.meta||={}}
+function norm(){S.appts||=[];S.bills||=[];S.fups||=[];S.del||=[];S.meta||={};S.settings=Object.assign({},DEF_SETTINGS,S.settings||{});if(!S.settings.doctor)S.settings.doctor=DEF_SETTINGS.doctor;P.patients||=[];P.visits||=[];P.out||=[];P.meta||={}}
 function loadAll(){try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}try{P=JSON.parse(localStorage.getItem(PKEY)||'null')}catch(e){P=null}
   if(!S||!P){S={settings:{}};P={};norm();seedSample();saveLocal();savePLocal()}else norm()}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('This device is full: some changes may not be kept')}}
@@ -1027,7 +1032,7 @@ function apptSheet(o){const a=o.id?S.appts.find(x=>x.id===o.id):null;const st={p
      <div class="card l grow"><h2>When</h2>${o.walkin?`<p class="hint">Now, ${fT(st.time)}. The child goes straight to the waiting room with a token.</p>`:`<label>Day<input type="date" id="apD" value="${st.date}" min="${a?'':today()}"></label>
       <div><b style="font:600 15px var(--hd)">Time</b>${S.settings.closed.includes(pd(st.date).getDay())?'<p class="alert warn" style="margin-top:6px"><span class="ic">!</span>The clinic is usually closed this day.</p>':''}<div class="slots" style="margin-top:6px">${daySlots(st.date).map(t=>`<button type="button" class="chip" data-t="${t}" aria-pressed="${st.time===t}" ${taken.has(t)?'disabled aria-label="'+fT(t)+' taken"':''}>${fT(t)}</button>`).join('')||'<span class="cap">No slots set for this day. Type a time:</span>'}</div>
       <label style="margin-top:8px">Or another time<input type="time" id="apT" value="${st.time||''}"></label></div>`}</div>
-     <div class="card s grow"><h2>Why</h2><div class="chips">${chipsHTML(REASONS,[st.reason],'r')}</div><label>Note <span class="opt">(optional)</span><input id="apN" value="${esc(st.note)}" placeholder="e.g. second dose, bring the vaccine card"></label></div>
+     <div class="card s grow"><h2>Why</h2><div class="chips">${chipsHTML(REASONS,[st.reason],'r')}</div><label><span>Note <span class="opt">(optional)</span></span><input id="apN" value="${esc(st.note)}" placeholder="e.g. second dose, bring the vaccine card"></label></div>
      <div class="acts"><button type="button" class="btn" id="apSave">${a?'Save changes':o.walkin?'Add to waiting room':'Book visit'}</button>${a&&a.status!=='noshow'?`<button type="button" class="btn ghost" id="apNo">Didn't come</button>`:''}${a?`<button type="button" class="btn ghost" id="apDel">Cancel visit</button>`:''}</div>`;
     if(!p&&!st.np)bindPicker('apPick',pid=>{st.pid=pid;draw()},{allowNew:n=>{st.np={name:n};draw()}});
     if(st.np)bindNewChild(()=>{st.np=null;draw()});
@@ -1107,8 +1112,8 @@ function editPatient(pid){const p=pid?pat(pid):{name:'',dob:'',sex:'',parent:'',
   ND.openSheet(()=>{$('#dEye').textContent=pid?'Edit details':'New child';$('#dTitle').textContent=pid?p.name:'Add a child';
     $('#dBody').innerHTML=`<div class="card grow"><label>Child's name<input id="epN" value="${esc(p.name)}" autocomplete="off"></label><div class="row"><label>Date of birth<input id="epD" type="date" value="${p.dob||''}" max="${today()}"></label><label>Girl or boy<select id="epS"><option value="">Choose</option><option value="F" ${p.sex==='F'?'selected':''}>Girl</option><option value="M" ${p.sex==='M'?'selected':''}>Boy</option></select></label></div>
      <div class="row"><label>Parent<input id="epPa" value="${esc(p.parent)}" placeholder="Mother: Lakshmi"></label><label>Phone (WhatsApp)<input id="epPh" type="tel" inputmode="tel" value="${esc(p.phone)}"></label></div>
-     <div class="row"><label>Blood group <span class="opt">(optional)</span><select id="epB">${['','A+','A-','B+','B-','O+','O-','AB+','AB-'].map(b=>`<option ${p.blood===b?'selected':''} value="${b}">${b||'Not known'}</option>`).join('')}</select></label><label>Allergies <span class="opt">(or leave empty)</span><input id="epA" value="${esc(p.allergies)}" placeholder="e.g. Penicillin allergy"></label></div>
-     <label>Notes <span class="opt">(long-term conditions, birth history)</span><textarea id="epNo">${esc(p.notes)}</textarea></label></div>
+     <div class="row"><label><span>Blood group <span class="opt">(optional)</span></span><select id="epB">${['','A+','A-','B+','B-','O+','O-','AB+','AB-'].map(b=>`<option ${p.blood===b?'selected':''} value="${b}">${b||'Not known'}</option>`).join('')}</select></label><label><span>Allergies <span class="opt">(or leave empty)</span></span><input id="epA" value="${esc(p.allergies)}" placeholder="e.g. Penicillin allergy"></label></div>
+     <label><span>Notes <span class="opt">(long-term conditions, birth history)</span></span><textarea id="epNo">${esc(p.notes)}</textarea></label></div>
      <div class="acts"><button type="button" class="btn" id="epSave">${pid?'Save changes':'Add child'}</button></div>`;
     $('#epSave').onclick=()=>{const n=$('#epN').value.trim(),d=$('#epD').value,s=$('#epS').value,ph=$('#epPh').value.trim();
       if(!n)return toast("Type the child's name");if(!d)return toast('Add the date of birth');if(!s)return toast('Choose girl or boy');if(digits(ph).length<10)return toast('Add a 10-digit phone number');
@@ -1145,11 +1150,11 @@ R.rx=function(){const v=$('#v-rx');RX.load();const d=RX.d,p=d.pid&&pat(d.pid);
    <div class="card l grow"><h2>What's bothering them</h2><div class="chips" id="rxC">${chipsHTML(COMPLAINTS,d.complaints,'c')}</div><label style="flex-direction:row;align-items:center;gap:10px">For<span class="step"><button type="button" id="cdM" aria-label="Fewer days">−</button><input id="rxCd" type="number" value="${d.cdays}" aria-label="Days"><button type="button" id="cdP" aria-label="More days">+</button></span>days</label></div>
    <div class="card s grow"><div class="ct"><h2><span class="bub" style="--c:#FFE9A8">★</span>One-tap sets</h2><button type="button" class="info" data-info="sets" aria-label="About sets" aria-expanded="false">i</button></div><div class="sets">${SETS.map((s,i)=>`<button type="button" class="set" data-set="${i}" style="--c:${s.c}">${esc(s.n)}<small>${s.meds.map(id=>medById(id).n.split(' ')[0]).join(' · ')}</small></button>`).join('')}</div></div>
    <div class="card p grow"><h2>Diagnosis</h2><div class="chips" id="rxDx">${chipsHTML([...new Set([...DXL,...d.dx])],d.dx,'dx')}</div><div style="display:flex;gap:8px"><input id="rxDxIn" placeholder="Another diagnosis" aria-label="Another diagnosis"><button type="button" class="btn sm ghost" id="rxDxAdd">Add</button></div></div>
-   <div class="card grow"><div class="ct"><h2><span class="bub" style="--c:#E3D4FF">${ICON.rx}</span>Medicines</h2><button type="button" class="btn sm" id="rxAddMed">${ICON.plus}Add</button></div><div class="grow" id="rxMeds"></div><p class="cap">Starting doses are worked out from the weight and age. The doctor checks every dose before signing.</p></div>
+   <div class="card grow"><div class="ct"><h2><span class="bub" style="--c:#E3D4FF">${ICON.rx}</span>Medicines</h2><button type="button" class="btn sm" id="rxAddMed">${ICON.plus}Add</button></div><div class="grow" id="rxMeds"></div><p class="cap">Starting doses are worked out from the weight and age, using common children's doses in line with the WHO Model Formulary for Children and IAP guidance. They are a starting point only: the doctor checks every dose before signing.</p></div>
    <div class="card g grow"><h2>Tests and scans</h2><div class="chips" id="rxT">${chipsHTML(TESTS,d.tests,'t')}</div></div>
    <div class="card grow"><h2>Advice for parents</h2><div class="chips" id="rxA">${chipsHTML(ADVICE,d.advice,'a')}</div><label style="flex-direction:row;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer"><input type="checkbox" id="rxRf" ${d.redflag?'checked':''} style="width:24px;min-height:24px;height:24px;accent-color:#6A2FE0">Add “come back at once if…” warning signs</label></div>
    <div class="card s grow"><div class="ct"><h2><span class="bub" style="--c:#FFE9A8">${ICON.bell}</span>Follow-up</h2><button type="button" class="info" data-info="fu" aria-label="About follow-ups" aria-expanded="false">i</button></div><div class="chips" id="rxFu">${[[0,'Not needed'],[2,'2 days'],[3,'3 days'],[5,'5 days'],[7,'1 week'],[14,'2 weeks'],[30,'1 month']].map(([n,l])=>`<button type="button" class="chip" data-fu="${n}" aria-pressed="${d.fu===n}">${l}</button>`).join('')}</div><label ${d.fu?'':'hidden'} id="rxFuR">What to review<input id="rxFuIn" value="${esc(d.fuReason)}" placeholder="e.g. check chest, fever settled"></label><p class="hint" id="rxFuTxt">${d.fu?`A reminder goes on the Management list for ${fD(addD(today(),d.fu))}.`:''}</p></div>
-   <div class="card grow"><label>Notes for the file <span class="opt">(not printed)</span><textarea id="rxNo">${esc(d.notes)}</textarea></label></div>
+   <div class="card grow"><label><span>Notes for the file <span class="opt">(not printed)</span></span><textarea id="rxNo">${esc(d.notes)}</textarea></label></div>
    <div class="acts"><button type="button" class="btn" id="rxSave">✓ Save prescription</button><button type="button" class="btn ghost" id="rxPrev">${ICON.print}Preview</button></div>
   </div><div class="sticky" id="rxSide"><div class="preview-wrap"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font:600 15px var(--hd)">Live preview</b><span class="live"><i></i>LIVE</span></div><div id="rxPaper"></div></div></div></div>`;
   const desk=ND.DESK.matches;$('#rxSide').hidden=!desk;
@@ -1296,7 +1301,7 @@ R.manage=function(){const v=$('#v-manage'),T=today();const F=fuList(),dueNow=F.f
   <div class="card s"><div class="ct"><h2><span class="bub" style="--c:#FFE9A8">${ICON.bell}</span>Reminders to send</h2><button type="button" class="info" data-info="fu" aria-label="About follow-up reminders" aria-expanded="false">i</button></div>
    <span class="seg" role="group" aria-label="Which reminders"><button type="button" data-mt="due" aria-pressed="${M.tab==='due'}">Due now · ${dueNow.length}</button><button type="button" data-mt="week" aria-pressed="${M.tab==='week'}">Next 7 days · ${week.length}</button><button type="button" data-mt="vax" aria-pressed="${M.tab==='vax'}">Vaccines · ${VX.length}</button></span>
    <ul class="list" style="margin-top:10px" id="fuL">${L?(L.length?L.sort((a,b)=>a.due.localeCompare(b.due)).slice(0,M.all?999:5).map((f,i)=>fuCard(f,i)).join('')+(L.length>5&&!M.all?`<li><button type="button" class="btn ghost full" id="fuAll">Show all ${L.length}</button></li>`:''):'<li class="empty"><b>All caught up</b>No follow-ups here.</li>'):(VX.length?VX.slice(0,M.all?999:5).map(({p,n},i)=>`<li class="fu" style="--i:${i}"><div class="top1">${ava(p)}<span style="flex:1;min-width:0"><b style="font:600 16px var(--hd)">${esc(p.name)}</b><small class="cap" style="display:block">${esc(n.label)} · ${esc(n.what)}</small></span>${n.st==='late'?`<span class="pill bad">! Late ${diffD(n.due,T)} d</span>`:`<span class="pill warn">• ${n.due===T?'Today':fD(n.due)}</span>`}</div><div class="acts"><a class="btn wa sm" target="_blank" rel="noopener" href="${waLink(p.phone,vaxText(p,n))}">${ICON.wa}Send reminder</a><button type="button" class="btn ghost sm" data-bk="${p.id}">${ICON.cal}Book</button><button type="button" class="btn ghost sm" data-pf="${p.id}">File</button></div></li>`).join(''):'<li class="empty"><b>No vaccines due</b>Nobody is due in the next week.</li>')}${!L&&VX.length>5&&!M.all?`<li><button type="button" class="btn ghost full" id="fuAll">Show all ${VX.length}</button></li>`:''}</ul></div>
-  <div id="insights"></div>`;
+  <div id="insights" class="stack"></div>`;
   on(v,'[data-mt]','click',(e,b)=>{M.tab=b.dataset.mt;M.all=false;R.manage()});$('#fuAll')&&($('#fuAll').onclick=()=>{M.all=true;R.manage()});
   on(v,'[data-fsend]','click',(e,b)=>{const f=S.fups.find(x=>x.id===b.dataset.fsend);if(f&&f.status==='open'){f.status='sent';f.sentAt=today();saveBook();setTimeout(R.manage,400)}});
   on(v,'[data-fdone]','click',(e,b)=>{const f=S.fups.find(x=>x.id===b.dataset.fdone);f.status='done';saveBook();R.manage();toast('Follow-up closed')});
@@ -1406,7 +1411,7 @@ R.settings=function(){const v=$('#v-settings'),s=S.settings;
    <div class="row"><label>Doctor's name<input id="sDoc" value="${esc(s.doctor)}" placeholder="Dr. …"></label><label>Qualifications<input id="sQual" value="${esc(s.qual)}" placeholder="MBBS, DCH"></label></div>
    <div class="row"><label>Registration no.<input id="sReg" value="${esc(s.reg)}"></label><label>Clinic phone<input id="sPh" value="${esc(s.phone)}" type="tel"></label></div>
    <label>Address<input id="sAd" value="${esc(s.address)}"></label>
-   <div class="row"><label>Clinic UPI ID <span class="opt">(for bills)</span><input id="sUpi" value="${esc(s.upi)}" placeholder="name@bank" autocapitalize="off"></label><label>UPI payee name<input id="sPay" value="${esc(s.payee)}"></label></div>
+   <div class="row"><label><span>Clinic UPI ID <span class="opt">(for bills)</span></span><input id="sUpi" value="${esc(s.upi)}" placeholder="name@bank" autocapitalize="off"></label><label>UPI payee name<input id="sPay" value="${esc(s.payee)}"></label></div>
    <div class="acts"><button type="button" class="btn sm" id="sSave1">Save</button></div></div>
   <div class="card s grow"><h2>Timings</h2>
    ${s.sessions.map((x,i)=>`<div class="row"><label>${i?'Evening':'Morning'} from<input type="time" data-ss="${i}" data-k="0" value="${x[0]}"></label><label>to<input type="time" data-ss="${i}" data-k="1" value="${x[1]}"></label></div>`).join('')}
@@ -1417,7 +1422,7 @@ R.settings=function(){const v=$('#v-settings'),s=S.settings;
    <div class="acts"><button type="button" class="btn ghost sm" id="fAdd">${ICON.plus}Add a fee</button><button type="button" class="btn sm" id="fSave">Save fees</button></div></div>
   <div class="card g grow"><h2>This device</h2>
    <p>Using as <b>${isDoc()?'Doctor':'Front desk'}</b>. <button type="button" class="link" id="sRole">Switch</button></p>
-   <label>Doctor's PIN <span class="opt">(asked when someone picks “Doctor”; leave empty for none)</span><input id="sPin" type="password" inputmode="numeric" maxlength="6" value="${esc(s.pin)}" autocomplete="new-password"></label>
+   <label><span>Doctor's PIN <span class="opt">(asked when someone picks “Doctor”; leave empty for none)</span></span><input id="sPin" type="password" inputmode="numeric" maxlength="6" value="${esc(s.pin)}" autocomplete="new-password"></label>
    <div class="acts"><button type="button" class="btn ghost sm" id="sPinSave">Save PIN</button><button type="button" class="btn ghost sm" id="sExport">Download a backup</button></div>
    <div class="a2hs"><span aria-hidden="true">📲</span><span><b>Put the app on the home screen.</b> iPhone: Share › Add to Home Screen. Android: menu ⋮ › Add to Home screen / Install app.</span></div>
    ${isSample()?`<div class="alert warn"><span class="ic">!</span><span>Start fresh removes all sample children, visits, bills and appointments from this device. Your settings stay.</span></div><button type="button" class="btn" id="sFresh">Start fresh</button>`:''}</div>`;
@@ -1446,7 +1451,7 @@ function drawMsBox(){const b=$('#msBox');if(!b)return;
   b.innerHTML=`<button type="button" class="btn sm" id="msIn">Sign in with Microsoft</button>`;$('#msIn').onclick=msSignIn}
 
 /* ======================= shell: role gate, badges, quick actions ======================= */
-function refreshDoc(){$('#dDoc').textContent=S.settings.doctor||'Alandur, Chennai';$('#dRole').textContent=isDoc()?'Doctor':'Front desk';$$('[data-doc]').forEach(a=>a.hidden=!isDoc())}
+function refreshDoc(){$('#dDoc').textContent='Alandur, Chennai';$('#dRole').textContent=isDoc()?'Doctor':'Front desk';$$('[data-doc]').forEach(a=>a.hidden=!isDoc())}
 function refreshBadges(){const T=today(),ap=S.appts.filter(a=>a.date===T&&(a.status==='booked'||a.status==='waiting')).length,w=S.appts.filter(a=>a.date===T&&(a.status==='with'||a.status==='waiting')).length,du=S.bills.filter(b=>b.status==='due').length,fu=S.fups.filter(f=>f.status==='open'&&f.due<=T).length;
   const set=(id,n,lab)=>{const b=$(id);if(!b)return;b.hidden=!n;b.textContent=n;b.setAttribute('aria-label',n+' '+lab)};set('#bAppts',ap,'still to see today');set('#bRx',w,'waiting or with the doctor');set('#bBill',du,'unpaid bills');set('#bMan',fu,'follow-ups due');
   $('#whereD').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}
