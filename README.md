@@ -8,3 +8,9 @@ Company website for Carbon AI Labs, served by GitHub Pages at https://carbonaila
 - `CNAME` – custom domain for GitHub Pages
 
 To change wording, edit `index.html` and commit. The site updates within a minute or two.
+
+## Google search
+
+- `sitemap.xml` – pages we want on Google. Add new public pages here and update `lastmod` when a page changes.
+- `robots.txt` – points Google to the sitemap.
+- Client apps, demos with sample data and test pages must have `<meta name="robots" content="noindex">` and stay out of the sitemap.

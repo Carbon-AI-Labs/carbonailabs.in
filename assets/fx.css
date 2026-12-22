@@ -12,6 +12,7 @@ html[data-fx="desk"]  {--fx:56,189,248; --fx-2:2,132,199; --fx-ground:8,8,10;   
 html[data-fx] .products,html[data-fx] .studio-band{--fx-rim:255,246,214;--fx-card:.10}
 html[data-fx] .studio-band{--fx:245,197,24;--fx-2:224,69,58;--fx-ground:8,8,10}
 html[data-fx] .studio-band.desk-band{--fx:56,189,248;--fx-2:2,132,199;--fx-rim:224,244,255}
+html[data-fx] .studio-band.evo-band{--fx:61,139,255;--fx-2:43,111,230;--fx-rim:216,230,255}
 html[data-fx] .products{--fx:224,69,58}
 html[data-fx] .edition.main{--fx:52,211,153}
 
