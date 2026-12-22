@@ -1,0 +1,5 @@
+# Private and test pages carry a noindex tag. Don't block them here: Google must be able to read the tag.
+User-agent: *
+Allow: /
+
+Sitemap: https://carbonailabs.in/sitemap.xml
