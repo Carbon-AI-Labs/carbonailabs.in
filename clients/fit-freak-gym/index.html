@@ -1008,12 +1008,12 @@ const get=(t,id)=>IX[t].get(id);
 const DEFAULTS={
   gym:{name:'FIT FREAK UNISEX FITNESS STUDIO',short:'Fit Freak',addr:'19, Jawaharlal Nehru Salai, Rathnapuri, Koyambedu, Chennai, Tamil Nadu 600107',gstin:'33OUAPS2499D1Z8',state:'Tamil Nadu',code:'33',phone:'9840917359',email:'fitfreak.fitnessstudio.unisex@gmail.com',sac:'999723',upi:'',wa:'9500575008, 9500535008'},
   gst:5,series:'D',/* the desk alone may give up to discPct off the gym plan, and only with one of these packages; every other price cut is the owner's to approve */discPct:15,discTypes:['Student','Corporate','Social','Senior citizen'],regFee:1050,ebRate:0,ebAlert:25,expAlert:10000,revTarget:800000,minSession:30,
-  /* prices include GST: the gym's printed rate cards (27 Dec 2026) plus 5%. Day pass, week and couple PT are not on the cards; those come from what the gym sold Feb–Jul 2026.
+  /* prices include GST: the gym's printed rate cards (27 Dec 2026) plus 5%. 13 Months is not on the cards: it is the yearly price for 13 months (20,000 x 13/12, plus GST), so it never undercuts the 12-month plan. Day pass, week and couple PT are not on the cards either; those come from what the gym sold Feb–Jul 2026.
      level: a PT pack is priced by the trainer's level */
   plans:[
     {id:'d1',name:'1 Day Pass',kind:'GT',price:630,days:1},{id:'w1',name:'1 Week',kind:'GT',price:1575,days:7},
     {id:'m1',name:'1 Month',kind:'GT',price:4200,months:1},{id:'m3',name:'3 Months',kind:'GT',price:10500,months:3},
-    {id:'m6',name:'6 Months',kind:'GT',price:15750,months:6},{id:'m12',name:'12 Months',kind:'GT',price:21000,months:12},
+    {id:'m6',name:'6 Months',kind:'GT',price:15750,months:6},{id:'m12',name:'12 Months',kind:'GT',price:21000,months:12},{id:'m13',name:'13 Months',kind:'GT',price:22750,months:13},
     ...[[1,7350,11025],[2,9450,14175],[3,11550,17325]].flatMap(([level,a,b])=>[{id:'pt12l'+level,name:'PT 12 Sessions, Level '+level,kind:'PT',level,price:a,sessions:12,months:2},{id:'pt24l'+level,name:'PT 24 Sessions, Level '+level,kind:'PT',level,price:b,sessions:24,months:3}]),
     {id:'pt12c',name:'Couple PT 12 Sessions',kind:'PT',price:16800,sessions:12,months:2}],
   heads:['Rent','Salary','EB bill','Housekeeping','Marketing','EMI','Repairs','Tax and finance','Software','Other'],
@@ -1253,7 +1253,7 @@ async function sendBillFile(id){const f=await billPDF(id),r=await fetch(SB.url+'
 const queueBill=id=>META.sample||!SB.on?null:tx(['out'],t=>{t.objectStore('out').add({t:'_bill',id})}).then(kick);
 
 /* Made-up people and numbers so every screen can be tried. Shapes follow what the gym really sold in Feb–Jul 2026. */
-const SAMPLE_V=3; /* raise this when sample names or prices change, so devices that saw the old sample get the new one */
+const SAMPLE_V=4; /* raise this when sample names or prices change, so devices that saw the old sample get the new one */
 async function loadSample(){let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)],rnd=(a,b)=>a+Math.floor(R()*(b-a+1)),rows=[],add=(t,r)=>{rows.push([t,r]);return r};let k=0;const id=p=>p+(++k),T=today(),at=(d,h,m=0)=>new Date(d+'T'+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')).toISOString(),now=new Date().toISOString(),past=(d,h,m)=>at(d,h,m)<now;
   const tr=[['Vishnu',2,'Floor Manager'],['Vicky',2,''],['Praveen',1,''],['Karthick',1,'']].map(([name,level,title],i)=>({id:'t'+(i+1),name,role:'trainer',title,level,target:[100000,80000,80000,60000][i],active:true}));
   const dk=[1,2].map(i=>({id:'k'+i,name:'Desk '+i,role:'desk',title:i===1?'Morning shift':'Evening shift',target:400000,active:true}));dk.push({id:'k3',name:'Sharan',role:'desk',title:'Manager',target:0,active:true});
