@@ -151,6 +151,8 @@ footer .wrap{padding-block:2rem}
     <h1>Reading the Rank: a Human-Checkable Account of the Reduction in OpenAI's Proof of the BSD Rank Inequality</h1>
     <p>By <a href="../../ajay-andrews/" rel="author">Ajay Andrews</a>, independent research scientist, Carbon AI Labs · <a href="https://orcid.org/0009-0005-6387-8894">ORCID 0009-0005-6387-8894</a></p>
 
+    <p class="role"><b>A human-checkable argument, without Lean.</b> A pen-and-paper reading of how OpenAI's proof reduces the BSD rank inequality to its inputs, checked line by line, with a map of what remains for people to check.</p>
+
     <h2 id="abstract">Abstract</h2>
     <p>On 19 and 25 December 2026, OpenAI released manuscripts claiming the rank part and the strong form of the Birch and Swinnerton-Dyer (BSD) conjecture for elliptic curves over Q, with Lean formalizations; the rank statement was independently checked in Lean by A. Sutherland. The human-readable manuscripts run to hundreds of pages and use a new framework.</p><p>This note gives a human-checkable reading of the part of the proof that reduces the inequality rank E(Q) &le; ord<sub>s=1</sub> L(E,s) to its inputs (Chapter 2 and Section 3.1 of the rank paper). All mathematics in that part is OpenAI's.</p><p>Contributions: (i) a line-by-line check of these steps against the manuscript, with no errors found; (ii) a reading of the argument in the language of DPIT (Dimensional Perception-Inference Theory): the inequality is image versus video (every frame shows at least the rank, the average over frames shows the analytic rank), and the lower bound is an energy balance in which energy spent on the directions of the rational points is matched by losses at the primes; (iii) an entropy reading of the original 1965 BSD asymptotic, in which the rank is the growth exponent of an excess point-count entropy, to the author's knowledge not stated before; (iv) a map of the inputs still to be verified by people: OpenAI's Proposition 3.1 (Chapters 3-7) and the Riemann hypothesis for E (a separate 988-page manuscript).</p><p>The note also poses Question F (minimum cost per flicker), whose positive answer would give the 1965 form of BSD at every scale. No new theorem about BSD is claimed.</p>
 
@@ -159,6 +161,7 @@ footer .wrap{padding-block:2rem}
       <li><a href="Andrews_Reading_the_Rank_v1.pdf">PDF (5 pages, 181 KB)</a></li>
       <li><a href="https://doi.org/10.5281/zenodo.25731856">Zenodo, doi:10.5281/zenodo.25731856</a></li>
       <li><a href="https://www.alphaxiv.org/abs/2612.bsd-rank-proof-human-checkable">alphaXiv</a></li>
+      <li><a href="https://github.com/itsmecarbon/dpit-bsd-first-domino">GitHub: papers, sealed predictions and check reports</a></li>
     </ul>
     <p class="note">Keywords: Birch and Swinnerton-Dyer conjecture; elliptic curves; rank; explicit formula; partial Euler products; entropy; Deep Riemann Hypothesis; human-verifiable proof; DPIT. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 
