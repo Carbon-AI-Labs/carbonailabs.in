@@ -12,14 +12,14 @@
 <meta name="citation_author" content="Andrews, Ajay">
 <meta name="citation_author_orcid" content="0009-0005-6387-8894">
 <meta name="citation_publication_date" content="2026/12/29">
-<meta name="citation_online_date" content="2026/12/29">
+<meta name="citation_online_date" content="2026/12/30">
 <meta name="citation_technical_report_institution" content="Carbon AI Labs">
-<meta name="citation_technical_report_number" content="Preprint v1">
-<meta name="citation_doi" content="10.5281/zenodo.25736960">
-<meta name="citation_pdf_url" content="https://carbonailabs.in/papers/first-domino/Andrews_First_Domino_v1.pdf">
+<meta name="citation_technical_report_number" content="Preprint v2">
+<meta name="citation_doi" content="10.5281/zenodo.25767121">
+<meta name="citation_pdf_url" content="https://carbonailabs.in/papers/first-domino/Andrews_First_Domino_v2.pdf">
 <meta name="citation_abstract_html_url" content="https://carbonailabs.in/papers/first-domino/">
 <meta name="citation_language" content="en">
-<meta name="citation_keywords" content="Riemann hypothesis; Birch and Swinnerton-Dyer conjecture; Millennium Prize Problems; asymptotic spectrum of tensors; human-verifiable proof; sealed prediction; OpenTimestamps; DPIT; OpenAI">
+<meta name="citation_keywords" content="Riemann hypothesis; Birch and Swinnerton-Dyer conjecture; Millennium Prize Problems; asymptotic spectrum of tensors; human-verifiable proof; sealed prediction; OpenTimestamps; DPIT; OpenAI; Lean; formal verification">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Carbon AI Labs">
 <meta property="og:title" content="The First Domino: a human-verifiable map of OpenAI's RH and BSD claims, without Lean">
@@ -47,16 +47,18 @@
    "sameAs": [
     "https://doi.org/10.5281/zenodo.25736959",
     "https://doi.org/10.5281/zenodo.25736960",
+    "https://doi.org/10.5281/zenodo.25767121",
     "https://github.com/itsmecarbon/dpit-bsd-first-domino"
    ],
    "identifier": {
     "@type": "PropertyValue",
     "propertyID": "DOI",
-    "value": "10.5281/zenodo.25736960"
+    "value": "10.5281/zenodo.25767121"
    },
-   "abstract": "Between 24 November and 25 December 2026, OpenAI released a run of claimed proofs that fell one after another like dominoes: a Euclidean geometry of tensors (24 Nov), the extended Riemann hypothesis (11 Dec), the Riemann hypothesis for elliptic curves and the rank part of the Birch and Swinnerton-Dyer conjecture (19 Dec), and strong BSD (25 Dec). Lean formalisations of the main statements pass independent machine checks. Machine checks do not tell a reader why an argument works or where it could fail. We follow the citations back to the first domino and report two things. (1) A sealed prediction, confirmed. Before reading the 145-page RH proof, we sealed and timestamped a prediction from the author's log-resolution principle: the proof excludes an off-line zero by a comparison measured in logarithmic units, and the zero's offset enters as a growth exponent. Five checks that did not know the prediction located the decision on p. 81, where a zero's power gain mξ meets a size bound tight to o(log m), and the contradiction is between o(1) and a quantity of size √(log m)·log q. Both parts of the prediction held. (2) A readable map of the chain. Statement-by-statement check reports for about 1,200 statements: the RH paper in full (221), the BSD rank paper in full (774), and the parts of the three foundation preprints that the chain uses. One harmless error was found; no error that breaks an argument was found. Every link rests on one new object, a Euclidean spectral functional on tensors, which is never constructed: its existence is proved by contradiction in the 24 November paper. We name the four steps of that proof that we could not check. They are where human experts should look first. The checks were made by AI agents (Claude, Anthropic) under the author's direction and are not refereed. All theorems and proofs discussed are OpenAI's. Nothing here proves RH or BSD.",
+   "abstract": "Between 24 November and 25 December 2026, OpenAI released a run of claimed proofs that fell one after another like dominoes: a Euclidean geometry of tensors (24 Nov), the extended Riemann hypothesis (11 Dec), the Riemann hypothesis for elliptic curves and the rank part of the Birch and Swinnerton-Dyer conjecture (19 Dec), and strong BSD (25 Dec). Lean formalisations of the main statements pass independent machine checks. Machine checks do not tell a reader why an argument works or where it could fail. We follow the citations back to the first domino and report three things. (1) A sealed prediction, confirmed. Before reading the 145-page RH proof, we sealed and timestamped a prediction from the author's log-resolution principle: the proof excludes an off-line zero by a comparison measured in logarithmic units, and the zero's offset enters as a growth exponent. Five checks that did not know the prediction located the decision on p. 81, where a zero's power gain mξ meets a size bound tight to o(log m), and the contradiction is between o(1) and a quantity of size √(log m)·log q. Both parts of the prediction held. (2) A readable map of the chain. Statement-by-statement check reports for about 1,200 statements: the RH paper in full (221), the BSD rank paper in full (774), and the parts of the three foundation preprints that the chain uses. One harmless error was found; no error that breaks an argument was found. Every link rests on one new object, a Euclidean spectral functional on tensors, which is never constructed: its existence is proved by contradiction in the 24 November paper. We name the four steps of that proof that we could not check. They are where human experts should look first. (3) New in v2: the first domino in machine-checked form. The extended Riemann hypothesis proof in the Alpöge–Anonymous–Claude Lean release of 12 December 2026 imports a Euclidean flat on the plane, a spectral point on placed tensors with d(p,q) = dist(p,q). Its existence is proved by a diagonal contradiction, with no sorry and no axiom, and the existence theorem is used by name three imports below the proof. The anonymous gln release of 29 December carries the same file token for token under readable names (NonTree, noRingIdentity). So the step we could not check in prose has a counterpart that machine checkers accept. That its definitions match the 24 November paper's is a structural reading, not a proof. The checks were made by AI agents (Claude, Anthropic) under the author's direction and are not refereed. All theorems and proofs discussed are OpenAI's. Nothing here proves RH or BSD.",
    "datePublished": "2026-12-29",
-   "version": "1",
+   "dateModified": "2026-12-30",
+   "version": "2",
    "creativeWorkStatus": "Preprint",
    "inLanguage": "en",
    "about": ["Riemann hypothesis", "Birch and Swinnerton-Dyer conjecture", "Tensors", "Proof verification"],
@@ -75,7 +77,7 @@
    "isAccessibleForFree": true,
    "encoding": {
     "@type": "MediaObject",
-    "contentUrl": "https://carbonailabs.in/papers/first-domino/Andrews_First_Domino_v1.pdf",
+    "contentUrl": "https://carbonailabs.in/papers/first-domino/Andrews_First_Domino_v2.pdf",
     "encodingFormat": "application/pdf"
    },
    "image": "https://carbonailabs.in/papers/first-domino/cover.png"
@@ -136,40 +138,57 @@ footer .wrap{padding-block:2rem}
     <nav aria-label="On this page">
       <a href="#abstract">Abstract</a>
       <a href="#read">Read</a>
+      <a href="#lean">Lean vs readable</a>
       <a href="#cite">Cite</a>
     </nav>
   </div>
 </header>
 <main>
   <div class="wrap">
-    <p class="note">Preprint v1 · 29 December 2026 · not peer reviewed</p>
+    <p class="note">Preprint v2 · 30 December 2026 (v1: 29 December) · not peer reviewed</p>
     <h1>DPIT and the First Domino: One Tensor Theorem Beneath OpenAI's Claims on Two Millennium Prize Problems</h1>
     <p>By <a href="../../ajay-andrews/" rel="author">Ajay Andrews</a>, independent research scientist, Carbon AI Labs · <a href="https://orcid.org/0009-0005-6387-8894">ORCID 0009-0005-6387-8894</a></p>
 
     <p class="role"><b>A human-verifiable argument, without Lean.</b> Lean confirms that OpenAI's formal statements are proved; it does not give a reader an argument to follow. This paper and its public check reports trace the informal argument statement by statement, so that mathematicians can check by hand where it holds and see exactly which four steps still need an expert.</p>
 
     <h2 id="abstract">Abstract</h2>
-    <p>Between 24 November and 25 December 2026, OpenAI released a run of claimed proofs that fell one after another like dominoes: a Euclidean geometry of tensors (24 Nov), the extended Riemann hypothesis (11 Dec), the Riemann hypothesis for elliptic curves and the rank part of the Birch and Swinnerton-Dyer conjecture (19 Dec), and strong BSD (25 Dec). Lean formalisations of the main statements pass independent machine checks. Machine checks do not tell a reader why an argument works or where it could fail. We follow the citations back to the first domino and report two things.</p><p>(1) <b>A sealed prediction, confirmed.</b> Before reading the 145-page RH proof, we sealed and timestamped a prediction from the author's log-resolution principle: the proof excludes an off-line zero by a comparison measured in logarithmic units, and the zero's offset enters as a growth exponent. Five checks that did not know the prediction located the decision on p. 81, where a zero's power gain m<sup>ξ</sup> meets a size bound tight to o(log m), and the contradiction is between o(1) and a quantity of size √(log m)·log q. Both parts of the prediction held.</p><p>(2) <b>A readable map of the chain.</b> Statement-by-statement check reports for about 1,200 statements: the RH paper in full (221), the BSD rank paper in full (774), and the parts of the three foundation preprints that the chain uses. One harmless error was found; no error that breaks an argument was found. Every link rests on one new object, a Euclidean spectral functional on tensors, which is never constructed: its existence is proved by contradiction in the 24 November paper. We name the four steps of that proof that we could not check. They are where human experts should look first.</p><p>The checks were made by AI agents (Claude, Anthropic) under the author's direction and are not refereed. All theorems and proofs discussed are OpenAI's. Nothing here proves RH or BSD.</p>
+    <p>Between 24 November and 25 December 2026, OpenAI released a run of claimed proofs that fell one after another like dominoes: a Euclidean geometry of tensors (24 Nov), the extended Riemann hypothesis (11 Dec), the Riemann hypothesis for elliptic curves and the rank part of the Birch and Swinnerton-Dyer conjecture (19 Dec), and strong BSD (25 Dec). Lean formalisations of the main statements pass independent machine checks. Machine checks do not tell a reader why an argument works or where it could fail. We follow the citations back to the first domino and report three things.</p><p>(1) <b>A sealed prediction, confirmed.</b> Before reading the 145-page RH proof, we sealed and timestamped a prediction from the author's log-resolution principle: the proof excludes an off-line zero by a comparison measured in logarithmic units, and the zero's offset enters as a growth exponent. Five checks that did not know the prediction located the decision on p. 81, where a zero's power gain m<sup>ξ</sup> meets a size bound tight to o(log m), and the contradiction is between o(1) and a quantity of size √(log m)·log q. Both parts of the prediction held.</p><p>(2) <b>A readable map of the chain.</b> Statement-by-statement check reports for about 1,200 statements: the RH paper in full (221), the BSD rank paper in full (774), and the parts of the three foundation preprints that the chain uses. One harmless error was found; no error that breaks an argument was found. Every link rests on one new object, a Euclidean spectral functional on tensors, which is never constructed: its existence is proved by contradiction in the 24 November paper. We name the four steps of that proof that we could not check. They are where human experts should look first.</p><p>(3) <b>New in v2: the first domino in machine-checked form.</b> The extended Riemann hypothesis proof in the Alpöge–Anonymous–Claude Lean release of 12 December 2026 imports a Euclidean flat on the plane, a spectral point on placed tensors with d(p,q) = dist(p,q). Its existence is proved by a diagonal contradiction, with no <code>sorry</code> and no <code>axiom</code>, and the existence theorem is used by name three imports below the proof. The anonymous gln release of 29 December carries the same file token for token under readable names (<code>NonTree</code>, <code>noRingIdentity</code>). So the step we could not check in prose has a counterpart that machine checkers accept. That its definitions match the 24 November paper's is a structural reading, not a proof.</p><p>The checks were made by AI agents (Claude, Anthropic) under the author's direction and are not refereed. All theorems and proofs discussed are OpenAI's. Nothing here proves RH or BSD.</p>
 
     <h2 id="read">Read the paper</h2>
     <ul class="links">
-      <li><a href="Andrews_First_Domino_v1.pdf">PDF (6 pages, 210 KB)</a></li>
-      <li><a href="https://doi.org/10.5281/zenodo.25736960">Zenodo, doi:10.5281/zenodo.25736960</a></li>
+      <li><a href="Andrews_First_Domino_v2.pdf">PDF, v2 (9 pages, 334 KB)</a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.25767121">Zenodo v2, doi:10.5281/zenodo.25767121</a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.25736959">All versions, doi:10.5281/zenodo.25736959</a></li>
+      <li><a href="Andrews_First_Domino_v1.pdf">PDF, v1 (6 pages, 210 KB)</a></li>
       <li><a href="https://github.com/itsmecarbon/dpit-bsd-first-domino">GitHub: papers, sealed predictions and check reports</a></li>
     </ul>
     <p class="note">Keywords: Riemann hypothesis; Birch and Swinnerton-Dyer conjecture; Millennium Prize Problems; asymptotic spectrum of tensors; human-verifiable proof; sealed prediction; OpenTimestamps; DPIT; OpenAI. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 
+    <h2 id="lean">Lean and the readable route, side by side (new in v2)</h2>
+    <p>Neither route is this paper's own proof; the theorems belong to their authors. The paper supplies the readable checks and the comparison.</p>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>Human-readable route: checks of the prose (this paper)</th><th>Lean route: Alpöge–Anonymous–Claude (12 Dec), gln (29 Dec)</th></tr></thead>
+      <tbody>
+        <tr><th>How it is checked</th><td>AI agents read every written step and record it; no human referee yet</td><td>Lean's kernel checks every step; independent checkers pass for the 12 Dec release, and gln's checks are under way</td></tr>
+        <tr><th>The Euclidean functional, or flat</th><td>Never written down; existence claimed in the 24 Nov paper</td><td>Written down as <code>Flat</code>: a spectral point on ℝ² with d = dist, plus the mean-width functional</td></tr>
+        <tr><th>Existence</th><td>By contradiction; four steps not followed</td><td>By contradiction (<code>noRingIdentity</code>); no <code>sorry</code>, no <code>axiom</code></td></tr>
+        <tr><th>Use in the extended RH</th><td>Thm 4.2 rests on it</td><td>Imported; used by name three steps below the proof</td></tr>
+        <tr><th>What a reader gets</th><td>Why each step works, where it could fail, and what falls if it does</td><td>Certainty that the formal statement holds; little explanation</td></tr>
+        <tr><th>Still open</th><td>The four prose steps</td><td>Whether the definitions mean what the prose means; whether the final theorem uses each declaration</td></tr>
+      </tbody>
+    </table></div>
+
     <h2 id="cite">How to cite</h2>
-    <p>Andrews, A. (2026). <i>DPIT and the First Domino: One Tensor Theorem Beneath OpenAI's Claims on Two Millennium Prize Problems</i>. Preprint v1, Zenodo. https://doi.org/10.5281/zenodo.25736960</p>
+    <p>Andrews, A. (2026). <i>DPIT and the First Domino: One Tensor Theorem Beneath OpenAI's Claims on Two Millennium Prize Problems</i>. Preprint v2, Zenodo. https://doi.org/10.5281/zenodo.25767121 (all versions: https://doi.org/10.5281/zenodo.25736959)</p>
 
     <h2>Use of AI tools</h2>
-    <p>An AI model (Claude, Anthropic) was used under the author's direction for literature searches, line-by-line checks and drafting; the statement-by-statement checks were made by twenty AI agents, each on a fixed page range, and are not refereed. The author is responsible for the content.</p>
+    <p>An AI model (Claude, Anthropic) was used under the author's direction for literature searches, line-by-line checks and drafting; the statement-by-statement checks were made by twenty AI agents, each on a fixed page range, and are not refereed. The v2 Lean trace was made by Claude Opus 5.5 under the author's direction; it reads the Lean text and its import graph, and no Lean was built. The author is responsible for the content.</p>
     <p>Corrections are welcome at <a href="mailto:ajayandrews@carbonailabs.in">ajayandrews@carbonailabs.in</a> and are credited by name.</p>
   </div>
 </main>
 <footer>
   <div class="wrap">
-    <span>Published 29 December 2026</span>
+    <span>Published 29 December 2026 · v2 30 December 2026</span>
     <nav aria-label="Footer">
       <a href="../../">Carbon AI Labs</a>
       <a href="../../ajay-andrews/">Ajay Andrews</a>
