@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quantum codes on polynomial-growth graphs without doubling: tight bounds | Ajay Andrews</title>
-<meta name="description" content="Tight bounds for quantum codes on polynomial-growth graphs without the doubling condition, answering a question of Lu and Ding, with explicit qLDPC families that gain a log n factor. Preprint by Ajay Andrews.">
+<meta name="description" content="Tight bounds for quantum codes on polynomial-growth graphs without the doubling condition, answering a question of Lu and Ding, with explicit qLDPC families that gain a log n factor, and the check range any lattice layout needs. Preprint v2 by Ajay Andrews.">
 <meta name="theme-color" content="#08080A">
 <link rel="canonical" href="https://carbonailabs.in/papers/quantum-codes-polynomial-growth/">
 <!-- Google Scholar reads these citation_* tags. Keep them in step with the PDF. -->
@@ -12,18 +12,18 @@
 <meta name="citation_author" content="Andrews, Ajay">
 <meta name="citation_author_orcid" content="0009-0005-6387-8894">
 <meta name="citation_publication_date" content="2026/12/26">
-<meta name="citation_online_date" content="2026/12/26">
+<meta name="citation_online_date" content="2026/12/31">
 <meta name="citation_technical_report_institution" content="Carbon AI Labs">
-<meta name="citation_technical_report_number" content="Preprint v1">
-<meta name="citation_doi" content="10.5281/zenodo.25646899">
-<meta name="citation_pdf_url" content="https://carbonailabs.in/papers/quantum-codes-polynomial-growth/Andrews_Quantum_codes_polynomial_growth_v1.pdf">
+<meta name="citation_technical_report_number" content="Preprint v2">
+<meta name="citation_doi" content="10.5281/zenodo.25821095">
+<meta name="citation_pdf_url" content="https://carbonailabs.in/papers/quantum-codes-polynomial-growth/Andrews_Quantum_codes_polynomial_growth_v2.pdf">
 <meta name="citation_abstract_html_url" content="https://carbonailabs.in/papers/quantum-codes-polynomial-growth/">
 <meta name="citation_language" content="en">
-<meta name="citation_keywords" content="quantum error correction; qLDPC codes; polynomial growth; doubling; Bravyi-Poulin-Terhal bound; subdivision codes; DPIT">
+<meta name="citation_keywords" content="quantum error correction; qLDPC codes; polynomial growth; doubling; Bravyi-Poulin-Terhal bound; subdivision codes; geometric locality; sphere separators; DPIT">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Carbon AI Labs">
 <meta property="og:title" content="Quantum codes on polynomial-growth graphs without doubling">
-<meta property="og:description" content="Tight bounds for quantum codes on polynomial-growth graphs without the doubling condition, answering a question of Lu and Ding, with explicit qLDPC families that gain a log n factor. Preprint by Ajay Andrews.">
+<meta property="og:description" content="Tight bounds for quantum codes on polynomial-growth graphs without the doubling condition, answering a question of Lu and Ding, with explicit qLDPC families that gain a log n factor, and the check range any lattice layout needs. Preprint v2 by Ajay Andrews.">
 <meta property="og:url" content="https://carbonailabs.in/papers/quantum-codes-polynomial-growth/">
 <meta property="og:image" content="https://carbonailabs.in/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -43,23 +43,25 @@
    "url": "https://carbonailabs.in/papers/quantum-codes-polynomial-growth/",
    "sameAs": [
     "https://doi.org/10.5281/zenodo.25646898",
-    "https://doi.org/10.5281/zenodo.25646899"
+    "https://doi.org/10.5281/zenodo.25646899",
+    "https://doi.org/10.5281/zenodo.25821095"
    ],
    "identifier": {
     "@type": "PropertyValue",
     "propertyID": "DOI",
-    "value": "10.5281/zenodo.25646899"
+    "value": "10.5281/zenodo.25821095"
    },
-   "abstract": "Lu and Ding (arXiv:2612.02388) proved that a stabilizer code whose check connectivity graph satisfies |B(v,r)| = O(r^β) and is doubling obeys d = O(n^1−1/β) and k·d^2/(β−1) = O(n), and asked what happens without doubling. This note shows: (A) under polynomial growth alone, d = O(n^1−1/β log n) and k·d^2/(β−1) = O(n log^2+2/(β−1) n); (B) for every β > 2 there are explicit qLDPC families with |B(v,r)| = O(r^β), not doubling, with d = Θ(n^1−1/β log n) and k = Θ(n^1−2/β log^2 n). Both bounds in (A) are therefore tight, the doubling hypothesis is essential, and the gain equals the number of uniform scales. The codes in (B) are subdivided good qLDPC codes (Lin–Wills–Hsieh, arXiv:2309.16104), read in their own connectivity metric instead of being embedded in Z^β. The distance step is proved in full in the note.",
+   "abstract": "Lu and Ding (arXiv:2612.02388) proved that a stabilizer code whose check connectivity graph satisfies |B(v,r)| = O(r^β) and is doubling obeys d = O(n^1−1/β) and k·d^2/(β−1) = O(n), and asked what happens without doubling. This note shows: (A) under polynomial growth alone, d = O(n^1−1/β log n) and k·d^2/(β−1) = O(n log^2+2/(β−1) n); (B) for every β > 2 there are explicit qLDPC families with |B(v,r)| = O(r^β), not doubling, with d = Θ(n^1−1/β log n) and k = Θ(n^1−2/β log^2 n). Both bounds in (A) are therefore tight, the doubling hypothesis is essential, and the gain equals the number of uniform scales. The codes in (B) are subdivided good qLDPC codes (Lin–Wills–Hsieh, arXiv:2309.16104), read in their own connectivity metric instead of being embedded in Z^β. The distance step is proved in full in the note. (C) New in v2: the intrinsic reading is necessary. For any placement of a stabilizer code in Z^D with at most m qubits per site, sparse layouts included, and generators of range R, d ≤ c·R·n^1−1/D; hence any such placement of the codes in (B) in Z^β (integer β ≥ 3) needs checks of range Ω(log n). How many checks must be long remains open.",
    "datePublished": "2026-12-26",
-   "version": "1",
+   "dateModified": "2026-12-31",
+   "version": "2",
    "creativeWorkStatus": "Preprint",
    "inLanguage": "en",
    "about": [
     "Quantum error correction",
     "qLDPC codes"
    ],
-   "keywords": "quantum error correction; qLDPC codes; polynomial growth; doubling; Bravyi-Poulin-Terhal bound; subdivision codes; DPIT",
+   "keywords": "quantum error correction; qLDPC codes; polynomial growth; doubling; Bravyi-Poulin-Terhal bound; subdivision codes; geometric locality; sphere separators; DPIT",
    "author": {
     "@id": "https://carbonailabs.in/#ajay-andrews",
     "@type": "Person",
@@ -74,7 +76,7 @@
    "isAccessibleForFree": true,
    "encoding": {
     "@type": "MediaObject",
-    "contentUrl": "https://carbonailabs.in/papers/quantum-codes-polynomial-growth/Andrews_Quantum_codes_polynomial_growth_v1.pdf",
+    "contentUrl": "https://carbonailabs.in/papers/quantum-codes-polynomial-growth/Andrews_Quantum_codes_polynomial_growth_v2.pdf",
     "encodingFormat": "application/pdf"
    }
   }
@@ -144,22 +146,26 @@ footer .wrap{padding-block:2rem}
 </header>
 <main>
   <div class="wrap">
-    <p class="note">Preprint v1 · 26 December 2026 · not peer reviewed</p>
+    <p class="note">Preprint v2 · 31 December 2026 (v1: 26 December 2026) · not peer reviewed</p>
     <h1>Quantum codes on polynomial-growth graphs without doubling: tight bounds and a logarithmic gain over doubling geometry</h1>
     <p>By <a href="../../ajay-andrews/" rel="author">Ajay Andrews</a>, independent research scientist, Carbon AI Labs · <a href="https://orcid.org/0009-0005-6387-8894">ORCID 0009-0005-6387-8894</a></p>
 
     <h2 id="abstract">Abstract</h2>
-    <p>Lu and Ding (arXiv:2612.02388) proved that a stabilizer code whose check connectivity graph satisfies |B(v,r)| = O(r<sup>&beta;</sup>) and is doubling obeys d = O(n<sup>1&minus;1/&beta;</sup>) and k&middot;d<sup>2/(&beta;&minus;1)</sup> = O(n), and asked what happens without doubling.</p><p>This note shows: (A) under polynomial growth alone, d = O(n<sup>1&minus;1/&beta;</sup> log n) and k&middot;d<sup>2/(&beta;&minus;1)</sup> = O(n log<sup>2+2/(&beta;&minus;1)</sup> n); (B) for every &beta; &gt; 2 there are explicit qLDPC families with |B(v,r)| = O(r<sup>&beta;</sup>), not doubling, with d = &Theta;(n<sup>1&minus;1/&beta;</sup> log n) and k = &Theta;(n<sup>1&minus;2/&beta;</sup> log<sup>2</sup> n). Both bounds in (A) are therefore tight, the doubling hypothesis is essential, and the gain equals the number of uniform scales.</p><p>The codes in (B) are subdivided good qLDPC codes (Lin&ndash;Wills&ndash;Hsieh, arXiv:2309.16104), read in their own connectivity metric instead of being embedded in Z<sup>&beta;</sup>. The distance step is proved in full in the note.</p>
+    <p>Lu and Ding (arXiv:2612.02388) proved that a stabilizer code whose check connectivity graph satisfies |B(v,r)| = O(r<sup>&beta;</sup>) and is doubling obeys d = O(n<sup>1&minus;1/&beta;</sup>) and k&middot;d<sup>2/(&beta;&minus;1)</sup> = O(n), and asked what happens without doubling.</p><p>This note shows: (A) under polynomial growth alone, d = O(n<sup>1&minus;1/&beta;</sup> log n) and k&middot;d<sup>2/(&beta;&minus;1)</sup> = O(n log<sup>2+2/(&beta;&minus;1)</sup> n); (B) for every &beta; &gt; 2 there are explicit qLDPC families with |B(v,r)| = O(r<sup>&beta;</sup>), not doubling, with d = &Theta;(n<sup>1&minus;1/&beta;</sup> log n) and k = &Theta;(n<sup>1&minus;2/&beta;</sup> log<sup>2</sup> n). Both bounds in (A) are therefore tight, the doubling hypothesis is essential, and the gain equals the number of uniform scales.</p><p>The codes in (B) are subdivided good qLDPC codes (Lin&ndash;Wills&ndash;Hsieh, arXiv:2309.16104), read in their own connectivity metric instead of being embedded in Z<sup>&beta;</sup>. The distance step is proved in full in the note.</p><p>(C) New in v2: the intrinsic reading is necessary. For any placement of a stabilizer code in Z<sup>D</sup> with at most m qubits per site, sparse layouts included, and generators of range R, d &le; c&middot;R&middot;n<sup>1&minus;1/D</sup>, from the sphere separators of Miller&ndash;Teng&ndash;Thurston&ndash;Vavasis and the argument of (A). Hence any such placement of the codes in (B) in Z<sup>&beta;</sup> (integer &beta; &ge; 3) needs checks of range &Omega;(log n). How many checks must be long remains open.</p>
 
     <h2 id="read">Read the paper</h2>
     <ul class="links">
-      <li><a href="Andrews_Quantum_codes_polynomial_growth_v1.pdf">PDF (6 pages, 90 KB)</a></li>
-      <li><a href="https://doi.org/10.5281/zenodo.25646899">Zenodo, doi:10.5281/zenodo.25646899</a></li>
+      <li><a href="Andrews_Quantum_codes_polynomial_growth_v2.pdf">PDF v2 (7 pages, 98 KB)</a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.25821095">Zenodo v2, doi:10.5281/zenodo.25821095</a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.25646898">All versions, doi:10.5281/zenodo.25646898</a></li>
+      <li><a href="Andrews_Quantum_codes_polynomial_growth_v1.pdf">PDF v1 (6 pages, 90 KB)</a></li>
+      <li><a href="https://github.com/itsmecarbon/qec-polynomial-growth">GitHub: PDF, LaTeX, checksums</a></li>
     </ul>
     <p class="note">Keywords: quantum error correction; qLDPC codes; polynomial growth; doubling; Bravyi-Poulin-Terhal bound; subdivision codes; DPIT. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="note">Changes from v1: Section 5 and item (C) are new. They answer a question raised by Y. Lu and X. Ding after reading v1. Nothing in v1&rsquo;s results has changed.</p>
 
     <h2 id="cite">How to cite</h2>
-    <p>Andrews, A. (2026). <i>Quantum codes on polynomial-growth graphs without doubling: tight bounds and a logarithmic gain over doubling geometry</i>. Preprint v1, Zenodo. https://doi.org/10.5281/zenodo.25646899</p>
+    <p>Andrews, A. (2026). <i>Quantum codes on polynomial-growth graphs without doubling: tight bounds and a logarithmic gain over doubling geometry</i>. Preprint v2, Zenodo. https://doi.org/10.5281/zenodo.25821095</p>
 
     <h2>Use of AI tools</h2>
     <p>The paper states: "Prepared with the help of an AI assistant (Claude, Anthropic); the author has checked every statement."</p>
@@ -168,7 +174,7 @@ footer .wrap{padding-block:2rem}
 </main>
 <footer>
   <div class="wrap">
-    <span>Published 26 December 2026</span>
+    <span>Published 26 December 2026 · v2 31 December 2026</span>
     <nav aria-label="Footer">
       <a href="../../">Carbon AI Labs</a>
       <a href="../../ajay-andrews/">Ajay Andrews</a>
